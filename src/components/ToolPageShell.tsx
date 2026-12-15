@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { TOOLS } from "@/config/site";
+import { SITE_CONFIG, TOOLS } from "@/config/site";
 
 export interface FaqItem {
   question: string;
@@ -12,6 +12,7 @@ interface ToolPageShellProps {
   title: string;
   lead: string;
   faqs: FaqItem[];
+  seoSection?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -21,28 +22,65 @@ export function ToolPageShell({
   title,
   lead,
   faqs,
+  seoSection,
   children,
 }: ToolPageShellProps) {
   const relatedTools = TOOLS.filter((t) => t.slug !== currentSlug);
+  const pageUrl = `${SITE_CONFIG.url.replace(/\/$/, "")}/tools/${currentSlug}`;
 
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: title,
+      url: pageUrl,
+      description: lead,
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "All",
+      inLanguage: "ja",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "JPY",
       },
-    })),
-  };
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: SITE_CONFIG.name,
+          item: SITE_CONFIG.url,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: title,
+          item: pageUrl,
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ];
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
       {/* Breadcrumb */}
@@ -72,14 +110,19 @@ export function ToolPageShell({
       {/* Main Simulator */}
       {children}
 
+      {/* Deep SEO Guide / Reference Table */}
+      {seoSection && <div className="mt-12">{seoSection}</div>}
+
       {/* FAQ Section for SEO & user clarity */}
-      <section className="mt-12 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+      <section className="mt-10 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
         <h2 className="text-lg font-extrabold text-slate-900">よくある質問（計算の前提・目安）</h2>
         <dl className="mt-5 divide-y divide-slate-100">
           {faqs.map((faq) => (
             <div key={faq.question} className="py-4 first:pt-0 last:pb-0">
               <dt className="text-sm font-extrabold text-slate-900">Q. {faq.question}</dt>
-              <dd className="mt-1.5 text-sm leading-relaxed text-slate-600">{faq.answer}</dd>
+              <dd className="jp-lead mt-1.5 text-sm leading-relaxed text-slate-600">
+                {faq.answer}
+              </dd>
             </div>
           ))}
         </dl>

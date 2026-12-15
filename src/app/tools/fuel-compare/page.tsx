@@ -5,8 +5,27 @@ import { FuelCompareSimulator } from "@/components/simulators/FuelCompareSimulat
 export const metadata: Metadata = {
   title: "ガソリン vs ハイブリッド vs EV 元が取れる年数比較",
   description:
-    "年間走行距離・ガソリン価格・電気代から、ハイブリッド車（HV）やEVの車両価格差を何年で回収できるかグラフでシミュレーション。",
+    "年間走行距離・ガソリン価格・電気代から、ハイブリッド車（HV）やEVの車両価格差を何年で回収できるかグラフでシミュレーション。走行距離別のおすすめ早見表付き。",
+  alternates: { canonical: "/tools/fuel-compare" },
 };
+
+const DISTANCE_GUIDE = [
+  {
+    dist: "年間 3,000〜5,000km",
+    rec: "ガソリン車（または中古HV）",
+    reason: "燃料代差が年間2〜3万円程度のため、新車HVの価格差50万円を回収するのに15年以上かかります。",
+  },
+  {
+    dist: "年間 8,000〜12,000km",
+    rec: "ハイブリッド車（HV）",
+    reason: "7〜10年ほどで価格差を回収でき、売却時のリセールバリューも高いため最もバランスが良いゾーンです。",
+  },
+  {
+    dist: "年間 15,000km以上",
+    rec: "ハイブリッド車 または 自宅充電EV",
+    reason: "走行距離が多いほど燃料・電気代の節約額が跳ね上がり、5〜6年以内で価格差を回収しやすくなります。",
+  },
+];
 
 const FAQS = [
   {
@@ -27,6 +46,27 @@ const FAQS = [
 ];
 
 export default function FuelComparePage() {
+  const seoSection = (
+    <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+      <h2 className="text-lg font-extrabold text-slate-900">
+        年間走行距離別：ガソリン・ハイブリッド・EVの選び方早見表
+      </h2>
+      <p className="jp-lead mt-2 text-sm text-slate-600">
+        「ハイブリッドの方が燃費がいいから得」とは限りません。年間の走行距離と車両価格差の組み合わせで、トータルコストの有利・不利が大きく変わります。
+      </p>
+
+      <div className="mt-5 grid gap-4 md:grid-cols-3">
+        {DISTANCE_GUIDE.map((item) => (
+          <div key={item.dist} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <p className="num text-xs font-extrabold text-[#0e7c5a]">{item.dist}</p>
+            <h3 className="mt-1 text-sm font-extrabold text-slate-900">{item.rec}</h3>
+            <p className="jp-lead mt-2 text-xs leading-relaxed text-slate-600">{item.reason}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+
   return (
     <ToolPageShell
       currentSlug="fuel-compare"
@@ -34,6 +74,7 @@ export default function FuelComparePage() {
       title="ガソリン vs ハイブリッド vs EV 元が取れる年数比較"
       lead="年間走行距離とガソリン・電気代単価から、ハイブリッド車（HV）やEVの車両価格差を何年で回収できるかをグラフで可視化します。"
       faqs={FAQS}
+      seoSection={seoSection}
     >
       <FuelCompareSimulator />
     </ToolPageShell>

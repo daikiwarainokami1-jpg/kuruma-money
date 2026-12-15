@@ -6,7 +6,16 @@ export const metadata: Metadata = {
   title: "乗り続け vs 乗り換え 損益分岐点シミュレーター",
   description:
     "今の車を車検を通して乗り続けるべきか、買い替えるべきかを1〜10年の累積コストで自動比較。13年超の自動車税重課・燃費差・修理費・下取り額を反映。",
+  alternates: { canonical: "/tools/replace-vs-keep" },
 };
+
+const TAX_TABLE = [
+  { cls: "軽自動車", normal: "10,800円", over13: "12,900円（約+20%）", weightDiff: "+1,600円〜" },
+  { cls: "1.0L超〜1.5L以下", normal: "34,500円", over13: "39,600円（+15%）", weightDiff: "+9,600円〜" },
+  { cls: "1.5L超〜2.0L以下", normal: "39,500円", over13: "45,400円（+15%）", weightDiff: "+12,800円〜" },
+  { cls: "2.0L超〜2.5L以下", normal: "45,000円", over13: "51,700円（+15%）", weightDiff: "+12,800円〜" },
+  { cls: "2.5L超〜3.0L以下", normal: "51,000円", over13: "58,600円（+15%）", weightDiff: "+16,000円〜" },
+];
 
 const FAQS = [
   {
@@ -27,6 +36,59 @@ const FAQS = [
 ];
 
 export default function ReplaceVsKeepPage() {
+  const seoSection = (
+    <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+      <h2 className="text-lg font-extrabold text-slate-900">
+        13年超でどれくらい上がる？自動車税・重量税の重課早見表
+      </h2>
+      <p className="jp-lead mt-2 text-sm text-slate-600">
+        新車登録（初度登録）から13年を経過したガソリン車は、毎年の自動車税と車検時の重量税が引き上げられます。車検のタイミングと合わせて「乗り続けか売却か」を判断する目安にしてください。
+      </p>
+
+      <div className="mt-5 overflow-x-auto">
+        <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+          <thead>
+            <tr className="border-b border-slate-200 bg-slate-50 text-xs text-slate-600">
+              <th className="px-3 py-2.5 font-bold">排気量区分</th>
+              <th className="px-3 py-2.5 font-bold">通常税額（2019年9月以前登録）</th>
+              <th className="px-3 py-2.5 font-bold">13年超の自動車税</th>
+              <th className="px-3 py-2.5 font-bold">重量税増額目安（2年分）</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {TAX_TABLE.map((row) => (
+              <tr key={row.cls}>
+                <td className="px-3 py-2.5 font-bold text-slate-900">{row.cls}</td>
+                <td className="num px-3 py-2.5 text-slate-700">{row.normal}</td>
+                <td className="num px-3 py-2.5 font-bold text-[#b45309]">{row.over13}</td>
+                <td className="num px-3 py-2.5 text-slate-700">{row.weightDiff}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+          <h3 className="text-sm font-extrabold text-slate-900">乗り換えを検討すべきサイン</h3>
+          <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-700">
+            <li>・次回車検の見積もりが15万〜20万円を超えている</li>
+            <li>・走行距離が5万kmまたは10万kmの大台目前で、まだ買取値がつく</li>
+            <li>・タイヤ4本交換＋バッテリー交換＋ブレーキ整備が重なっている</li>
+          </ul>
+        </div>
+        <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+          <h3 className="text-sm font-extrabold text-slate-900">乗り続けた方が得になりやすいケース</h3>
+          <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-700">
+            <li>・年間走行距離が5,000km以下で燃費差の影響が小さい</li>
+            <li>・すでに査定額が数万円レベルで、機関系（エンジン・AT）が好調</li>
+            <li>・2〜3年以内に車を手放す・生活環境が変わる予定がある</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+
   return (
     <ToolPageShell
       currentSlug="replace-vs-keep"
@@ -34,6 +96,7 @@ export default function ReplaceVsKeepPage() {
       title="乗り続け vs 乗り換え 損益分岐点シミュレーター"
       lead="車検代・13年超の重課税・修理費・燃費差・下取り査定額を入力すると、1〜10年間の累積コストと損益分岐点をグラフで比較できます。"
       faqs={FAQS}
+      seoSection={seoSection}
     >
       <ReplaceVsKeepSimulator />
     </ToolPageShell>

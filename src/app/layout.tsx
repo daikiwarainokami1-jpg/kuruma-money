@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Noto_Sans_JP, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG } from "@/config/site";
+import { ADSENSE_PUBLISHER_ID } from "@/config/monetization";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -26,9 +28,24 @@ export const metadata: Metadata = {
     template: `%s｜${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
+  keywords: [
+    "車 乗り換え 乗り続け シミュレーション",
+    "タイヤ 外径 計算 車検",
+    "タイヤサイズ 互換",
+    "残クレ 銀行ローン 比較 シミュレーション",
+    "ハイブリッド ガソリン 元が取れる 年数",
+    "車検 13年 重課 自動車税",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  verification: SITE_CONFIG.googleSiteVerification
+    ? { google: SITE_CONFIG.googleSiteVerification }
+    : undefined,
   openGraph: {
     type: "website",
     locale: "ja_JP",
+    url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.name,
     title: `${SITE_CONFIG.name}｜${SITE_CONFIG.tagline}`,
     description: SITE_CONFIG.description,
@@ -41,6 +58,12 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+    },
   },
 };
 
@@ -51,6 +74,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${notoSansJp.variable} ${plusJakarta.variable} h-full`}
     >
       <body className="min-h-full flex flex-col">
+        {ADSENSE_PUBLISHER_ID && (
+          <Script
+            id="adsense-script"
+            async
+            strategy="afterInteractive"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_PUBLISHER_ID}`}
+            crossOrigin="anonymous"
+          />
+        )}
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
