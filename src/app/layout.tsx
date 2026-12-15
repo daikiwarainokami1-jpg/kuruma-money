@@ -39,9 +39,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  verification: SITE_CONFIG.googleSiteVerification
-    ? { google: SITE_CONFIG.googleSiteVerification }
-    : undefined,
+  verification:
+    SITE_CONFIG.googleSiteVerifications.length > 0
+      ? { google: [...SITE_CONFIG.googleSiteVerifications] }
+      : undefined,
   other: ADSENSE_PUBLISHER_ID
     ? { "google-adsense-account": ADSENSE_PUBLISHER_ID }
     : undefined,
