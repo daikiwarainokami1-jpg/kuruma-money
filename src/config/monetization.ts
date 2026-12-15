@@ -20,7 +20,7 @@ export interface AffiliateOffer {
   note: string;
 }
 
-export const ADSENSE_PUBLISHER_ID = ""; // 例: "ca-pub-xxxxxxxxxxxxxxxx"（審査通過後に設定）
+export const ADSENSE_PUBLISHER_ID = "ca-pub-5467841136914389";
 
 export const AFFILIATE_OFFERS: Record<
   "carAppraisal" | "tireOnline" | "mycarLoan" | "carInsurance",

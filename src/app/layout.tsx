@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Noto_Sans_JP, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG } from "@/config/site";
@@ -43,6 +42,9 @@ export const metadata: Metadata = {
   verification: SITE_CONFIG.googleSiteVerification
     ? { google: SITE_CONFIG.googleSiteVerification }
     : undefined,
+  other: ADSENSE_PUBLISHER_ID
+    ? { "google-adsense-account": ADSENSE_PUBLISHER_ID }
+    : undefined,
   openGraph: {
     type: "website",
     locale: "ja_JP",
@@ -74,16 +76,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ja"
       className={`${notoSansJp.variable} ${plusJakarta.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col">
+      <head>
         {ADSENSE_PUBLISHER_ID && (
-          <Script
-            id="adsense-script"
+          <script
             async
-            strategy="afterInteractive"
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_PUBLISHER_ID}`}
             crossOrigin="anonymous"
           />
         )}
+      </head>
+      <body className="min-h-full flex flex-col">
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <A8BannerStrip />
