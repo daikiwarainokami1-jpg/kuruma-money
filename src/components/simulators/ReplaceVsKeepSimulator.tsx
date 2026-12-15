@@ -242,24 +242,26 @@ export function ReplaceVsKeepSimulator() {
             <p className="text-xs font-semibold text-slate-300">
               {input.horizonYears}年間の現金支出ベースでの判定
             </p>
-            <p className="mt-1.5 text-xl font-extrabold leading-snug sm:text-2xl">
+            <p className="jp-phrase mt-1.5 text-xl font-extrabold leading-snug sm:text-2xl">
               {replaceWins ? (
                 <>
-                  乗り換えた方が{" "}
-                  <span className="num text-[#6ee7b7]">{formatManYen(result.finalDiffYen)}</span>{" "}
-                  おトク
+                  <span className="inline-block">乗り換えた方が</span>{" "}
+                  <span className="num inline-block whitespace-nowrap text-[#6ee7b7]">
+                    {formatManYen(result.finalDiffYen)}
+                  </span>{" "}
+                  <span className="inline-block">おトク</span>
                 </>
               ) : (
                 <>
-                  今の車を乗り続けた方が{" "}
-                  <span className="num text-[#fcd34d]">
+                  <span className="inline-block">今の車を乗り続けた方が</span>{" "}
+                  <span className="num inline-block whitespace-nowrap text-[#fcd34d]">
                     {formatManYen(Math.abs(result.finalDiffYen))}
                   </span>{" "}
-                  支出が少ない
+                  <span className="inline-block">支出が少ない</span>
                 </>
               )}
             </p>
-            <p className="mt-2 text-xs text-slate-300">
+            <p className="jp-lead mt-2 text-xs text-slate-300">
               {result.breakEvenYear
                 ? `損益分岐点は ${result.breakEvenYear}年目。それ以降はずっと乗り換え後の方が累積コストが安くなります。`
                 : `この条件では${input.horizonYears}年以内には車両購入差額を回収しきれませんが、売却後の残価（リセール）を含めると差は縮まります。`}
@@ -269,25 +271,25 @@ export function ReplaceVsKeepSimulator() {
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5">
               <p className="text-[11px] font-bold text-slate-500">乗り換え初期差額</p>
-              <p className="num mt-1 text-lg font-extrabold text-slate-900">
+              <p className="num mt-1 whitespace-nowrap text-lg font-extrabold text-slate-900">
                 {formatManYen(result.initialReplaceCostYen)}
               </p>
               <p className="mt-0.5 text-[11px] text-slate-500">車両総額 − 今の車売却額</p>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5">
               <p className="text-[11px] font-bold text-slate-500">年間の維持費節約額</p>
-              <p className="num mt-1 text-lg font-extrabold text-[#0e7c5a]">
+              <p className="num mt-1 whitespace-nowrap text-lg font-extrabold text-[#0e7c5a]">
                 {result.annualRunningSavingYen >= 0 ? "+" : ""}
                 {formatYen(result.annualRunningSavingYen)}
               </p>
-              <p className="mt-0.5 text-[11px] text-slate-500">燃料・税金・車検・修理の平均差</p>
+              <p className="mt-0.5 text-[11px] text-slate-500">燃料・税金・車検・修理の差</p>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5">
               <p className="text-[11px] font-bold text-slate-500">{input.horizonYears}年後の累計</p>
-              <p className="num mt-1 text-sm font-extrabold text-slate-900">
+              <p className="num mt-1 whitespace-nowrap text-sm font-extrabold text-slate-900">
                 継続 {formatManYen(result.finalKeepYen)}
               </p>
-              <p className="num text-sm font-extrabold text-[#0e7c5a]">
+              <p className="num whitespace-nowrap text-sm font-extrabold text-[#0e7c5a]">
                 乗換 {formatManYen(result.finalReplaceYen)}
               </p>
             </div>

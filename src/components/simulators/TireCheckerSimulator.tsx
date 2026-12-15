@@ -356,35 +356,41 @@ export function TireCheckerSimulator() {
               {/* Numeric specs */}
               <div className="grid grid-cols-2 gap-3 sm:col-span-7">
                 <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <p className="text-[11px] font-bold text-slate-500">タイヤ外径（純正 → 変更後）</p>
-                  <p className="num mt-1 text-base font-extrabold text-slate-900">
-                    {result.baseDiameterMm} → {result.targetDiameterMm} mm
+                  <p className="text-[11px] font-bold text-slate-500">タイヤ外径</p>
+                  <p className="num mt-1 whitespace-nowrap text-sm font-extrabold text-slate-900 sm:text-[15px]">
+                    {result.baseDiameterMm} → {result.targetDiameterMm}mm
                   </p>
+                  <p className="text-[11px] text-slate-500">純正 → 変更後</p>
                 </div>
                 <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
                   <p className="text-[11px] font-bold text-slate-500">外径差 / 変化率</p>
-                  <p className="num mt-1 text-base font-extrabold text-slate-900">
+                  <p className="num mt-1 whitespace-nowrap text-sm font-extrabold text-slate-900 sm:text-[15px]">
                     {result.diffMm >= 0 ? "+" : ""}
-                    {result.diffMm} mm ({result.diffPercent >= 0 ? "+" : ""}
+                    {result.diffMm}mm
+                  </p>
+                  <p className="num text-[11px] font-bold text-slate-600">
+                    ({result.diffPercent >= 0 ? "+" : ""}
                     {result.diffPercent}%)
                   </p>
                 </div>
                 <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <p className="text-[11px] font-bold text-slate-500">メーター40km/h時の実速度</p>
-                  <p className="num mt-1 text-base font-extrabold text-slate-900">
+                  <p className="text-[11px] font-bold text-slate-500">40km/h時の実速度</p>
+                  <p className="num mt-1 whitespace-nowrap text-base font-extrabold text-slate-900">
                     {result.actualAt40Kmh} km/h
                   </p>
-                  <p className="num text-[11px] text-slate-500">100km/h時：{result.actualAt100Kmh} km/h</p>
+                  <p className="num whitespace-nowrap text-[11px] text-slate-500">
+                    100km/h時：{result.actualAt100Kmh} km/h
+                  </p>
                 </div>
                 <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
                   <p className="text-[11px] font-bold text-slate-500">車高・幅の変化</p>
-                  <p className="num mt-1 text-base font-extrabold text-slate-900">
+                  <p className="num mt-1 whitespace-nowrap text-base font-extrabold text-slate-900">
                     車高 {result.rideHeightDiffMm >= 0 ? "+" : ""}
-                    {result.rideHeightDiffMm} mm
+                    {result.rideHeightDiffMm}mm
                   </p>
-                  <p className="num text-[11px] text-slate-500">
+                  <p className="num whitespace-nowrap text-[11px] text-slate-500">
                     タイヤ幅 {result.widthDiffMm >= 0 ? "+" : ""}
-                    {result.widthDiffMm} mm
+                    {result.widthDiffMm}mm
                   </p>
                 </div>
               </div>
@@ -397,27 +403,29 @@ export function TireCheckerSimulator() {
                   <p className="text-xs font-semibold text-slate-300">
                     タイヤ4本交換トータル費用の差額
                   </p>
-                  <p className="mt-1 text-xl font-extrabold sm:text-2xl">
+                  <p className="jp-phrase mt-1 text-lg font-extrabold sm:text-2xl">
                     {result.savingsYen >= 0 ? (
                       <>
-                        ネット購入＋持ち込み交換で{" "}
-                        <span className="num text-[#6ee7b7]">{formatYen(result.savingsYen)}</span>{" "}
-                        節約
+                        <span className="inline-block">ネット購入＋持ち込み交換で </span>
+                        <span className="num inline-block whitespace-nowrap text-[#6ee7b7]">
+                          {formatYen(result.savingsYen)}
+                        </span>{" "}
+                        <span className="inline-block">節約</span>
                       </>
                     ) : (
                       <>
-                        この条件では店頭交換の方が{" "}
-                        <span className="num text-[#fcd34d]">
+                        <span className="inline-block">この条件では店頭交換の方が </span>
+                        <span className="num inline-block whitespace-nowrap text-[#fcd34d]">
                           {formatYen(Math.abs(result.savingsYen))}
                         </span>{" "}
-                        安い
+                        <span className="inline-block">安い</span>
                       </>
                     )}
                   </p>
                 </div>
-                <div className="text-right text-xs text-slate-300">
-                  <p className="num">店頭総額：{formatYen(result.shopTotalYen)}</p>
-                  <p className="num font-bold text-[#6ee7b7]">
+                <div className="text-left text-xs text-slate-300 sm:text-right">
+                  <p className="num whitespace-nowrap">店頭総額：{formatYen(result.shopTotalYen)}</p>
+                  <p className="num whitespace-nowrap font-bold text-[#6ee7b7]">
                     ネット総額：{formatYen(result.onlineTotalYen)}
                   </p>
                 </div>

@@ -44,6 +44,20 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Natural Japanese phrase line-breaking (prevents mid-word splits) */
+.jp-phrase,
+h1,
+h2,
+h3 {
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+}
+
+.jp-lead {
+  word-break: auto-phrase;
+  line-break: strict;
+}
+
 /* Custom Range Slider */
 input[type="range"].km-range {
   -webkit-appearance: none;

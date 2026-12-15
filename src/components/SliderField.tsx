@@ -29,7 +29,7 @@ export function SliderField({
         <label htmlFor={id} className="text-xs font-bold text-slate-700">
           {label}
         </label>
-        <div className="flex items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1.5">
           <input
             id={id}
             type="number"
@@ -45,7 +45,9 @@ export function SliderField({
             }}
             className="num w-20 rounded-md border border-slate-300 bg-white px-2 py-1 text-right text-sm font-bold text-slate-900 focus:border-[#0f2942] focus:outline-none"
           />
-          <span className="text-xs font-semibold text-slate-500 min-w-[2.2rem]">{unit}</span>
+          <span className="shrink-0 whitespace-nowrap text-xs font-semibold text-slate-500">
+            {unit}
+          </span>
         </div>
       </div>
       <input

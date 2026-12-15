@@ -24,14 +24,16 @@ export default function HomePage() {
             <p className="text-xs font-extrabold tracking-wider text-[#0e7c5a] uppercase">
               中古車・買取 × パーツ・タイヤの現場目線で設計
             </p>
-            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.22]">
-              車の買い替え・ローン・タイヤ費用、
+            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.22]">
+              <span className="inline-block">車の買い替え・</span>
+              <span className="inline-block">ローン・</span>
+              <span className="inline-block">タイヤ費用、</span>
               <br className="hidden sm:inline" />
-              損しない判断を30秒で試算。
+              <span className="inline-block">損しない判断を</span>
+              <span className="inline-block">30秒で試算。</span>
             </h1>
-            <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-              登録不要・完全無料。13年超の自動車税重課、残クレの据置残価利息、タイヤ外径の車検適合誤差、
-              ハイブリッドの回収年数まで、車のお金で迷うポイントを実務基準でわかりやすく計算できます。
+            <p className="jp-lead mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+              登録不要・完全無料。13年超の自動車税重課、残クレの据置残価利息、タイヤ外径の車検適合誤差、ハイブリッドの回収年数まで、車のお金で迷うポイントを実務基準でわかりやすく計算できます。
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
@@ -59,7 +61,7 @@ export default function HomePage() {
             <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
               無料シミュレーター一覧（全4ツール）
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="jp-lead mt-1 text-sm text-slate-600">
               スライダーを動かすだけで瞬時にグラフと差額が更新されます。
             </p>
           </div>

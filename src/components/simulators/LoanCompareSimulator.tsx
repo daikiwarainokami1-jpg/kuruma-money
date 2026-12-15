@@ -148,12 +148,12 @@ export function LoanCompareSimulator() {
             <p className="text-xs font-semibold text-slate-300">
               借入元本 {formatManYen(result.principalYen)}（{result.months}回払い）の利息差
             </p>
-            <p className="mt-1.5 text-xl font-extrabold sm:text-2xl">
-              銀行ローンは残クレより総利息が{" "}
-              <span className="num text-[#6ee7b7]">
+            <p className="jp-phrase mt-1.5 text-lg font-extrabold leading-snug sm:text-2xl">
+              <span className="inline-block">銀行ローンは残クレより総利息が </span>
+              <span className="num inline-block whitespace-nowrap text-[#6ee7b7]">
                 {formatYen(Math.max(0, result.zankureExtraInterestVsBankYen))}
               </span>{" "}
-              安い
+              <span className="inline-block">安い</span>
             </p>
             <p className="mt-2 text-xs text-slate-300">
               ディーラー通常ローンと比べると{" "}

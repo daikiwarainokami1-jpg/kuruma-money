@@ -170,21 +170,19 @@ export function FuelCompareSimulator() {
             <p className="text-xs font-semibold text-slate-300">
               年間 {input.annualDistanceKm.toLocaleString("ja-JP")}km × {input.years}年間保有した場合
             </p>
-            <p className="mt-1.5 text-xl font-extrabold sm:text-2xl">
-              最もトータルコストが安いのは{" "}
-              <span className="text-[#6ee7b7]">{winnerLabel}</span>
+            <p className="jp-phrase mt-1.5 text-xl font-extrabold leading-snug sm:text-2xl">
+              <span className="inline-block">最もトータルコストが安いのは </span>
+              <span className="inline-block whitespace-nowrap text-[#6ee7b7]">{winnerLabel}</span>
             </p>
-            <p className="mt-2 text-xs text-slate-300">
+            <p className="jp-lead mt-2 text-xs text-slate-300">
               ガソリン車との価格差を燃料代で回収できる目安：
-              <strong className="num text-white">
+              <strong className="num inline-block whitespace-nowrap text-white">
                 {" "}
-                HV{" "}
-                {result.hvPaybackYears !== null ? `約${result.hvPaybackYears}年` : "回収不可"}
+                HV {result.hvPaybackYears !== null ? `約${result.hvPaybackYears}年` : "回収不可"}
               </strong>
               {" ／ "}
-              <strong className="num text-white">
-                EV{" "}
-                {result.evPaybackYears !== null ? `約${result.evPaybackYears}年` : "回収不可"}
+              <strong className="num inline-block whitespace-nowrap text-white">
+                EV {result.evPaybackYears !== null ? `約${result.evPaybackYears}年` : "回収不可"}
               </strong>
             </p>
           </div>

@@ -63,10 +63,10 @@ export function ToolPageShell({
         <span className="inline-block rounded bg-slate-200/80 px-2.5 py-0.5 text-xs font-bold text-slate-700">
           {category}
         </span>
-        <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="jp-phrase mt-2.5 text-xl font-extrabold leading-snug tracking-tight text-slate-900 sm:text-3xl">
           {title}
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">{lead}</p>
+        <p className="jp-lead mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">{lead}</p>
       </header>
 
       {/* Main Simulator */}
