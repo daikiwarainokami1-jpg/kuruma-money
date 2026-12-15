@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE_CONFIG, TOOLS } from "@/config/site";
+import { GUIDES } from "@/config/guides";
 
 export default function HomePage() {
   const siteJsonLd = {
@@ -137,6 +138,51 @@ export default function HomePage() {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+      {/* Guides Section */}
+      <section className="mx-auto max-w-6xl px-4 pb-6 pt-8 sm:px-6">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
+              中古車・タイヤの現場解説コラム
+            </h2>
+            <p className="jp-lead mt-1 text-sm text-slate-600">
+              買い替え・タイヤ交換・ローン契約の前に知っておきたい実務の判断基準。
+            </p>
+          </div>
+          <Link
+            href="/guides"
+            className="shrink-0 text-xs font-bold text-[#0e7c5a] hover:underline sm:text-sm"
+          >
+            すべて見る →
+          </Link>
+        </div>
+
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          {GUIDES.map((guide) => (
+            <Link
+              key={guide.slug}
+              href={`/guides/${guide.slug}`}
+              className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all hover:border-[#0f2942] hover:shadow-sm"
+            >
+              <div>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="rounded bg-slate-100 px-2 py-0.5 font-bold text-slate-700">
+                    {guide.category}
+                  </span>
+                  <span className="num text-slate-400">約{guide.readTimeMin}分</span>
+                </div>
+                <h3 className="jp-phrase mt-2.5 text-sm font-extrabold leading-snug text-slate-900 group-hover:text-[#0f2942]">
+                  {guide.shortTitle}
+                </h3>
+                <p className="jp-lead mt-2 text-xs leading-relaxed text-slate-600">
+                  {guide.description}
+                </p>
+              </div>
+              <span className="mt-4 text-xs font-bold text-[#0e7c5a]">記事を読む →</span>
+            </Link>
+          ))}
         </div>
       </section>
     </div>

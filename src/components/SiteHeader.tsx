@@ -41,6 +41,16 @@ export function SiteHeader() {
               </Link>
             );
           })}
+          <Link
+            href="/guides"
+            className={`rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
+              pathname.startsWith("/guides")
+                ? "bg-[#0f2942] text-white"
+                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+            }`}
+          >
+            解説コラム
+          </Link>
         </nav>
 
         <Link
@@ -69,6 +79,16 @@ export function SiteHeader() {
             </Link>
           );
         })}
+        <Link
+          href="/guides"
+          className={`shrink-0 rounded-md px-2.5 py-1.5 text-xs font-bold transition-colors ${
+            pathname.startsWith("/guides")
+              ? "bg-[#0f2942] text-white"
+              : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+          }`}
+        >
+          解説コラム
+        </Link>
       </div>
     </header>
   );
