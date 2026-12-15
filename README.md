@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# クルマネ（KurumaMoney）— 車のお金・買い替え・タイヤ比較シミュレーター
 
-## Getting Started
+中古車・買取 × パーツ・タイヤの実務知見をもとに作成した、車のお金シミュレーター集（Next.js App Router + TypeScript + Tailwind CSS）です。
 
-First, run the development server:
+## 搭載ツール（全4種）
+1. **乗り続け vs 乗り換え 損益分岐点シミュレーター**（`/tools/replace-vs-keep`）
+2. **タイヤサイズ・外径互換チェッカー ＆ 交換費用比較**（`/tools/tire-checker`）
+3. **残クレ vs 銀行ローン vs ディーラーローン 総支払額比較**（`/tools/loan-compare`）
+4. **ガソリン vs ハイブリッド vs EV 元が取れる年数比較**（`/tools/fuel-compare`）
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 無料公開手順（Vercel × GitHub・約5分）
+1. [Vercel](https://vercel.com/) に GitHub アカウントで無料ログイン
+2. **「Add New... → Project」** から `kuruma-money` リポジトリを Import
+3. 設定はそのまま（Next.js 自動認識）で **「Deploy」** をクリック
+4. 数分で `https://kuruma-money-xxxx.vercel.app` として世界へ公開されます（独自ドメインも後から無料接続可能）
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 収益化（アフィリエイト・AdSense）の有効化方法
+ASP（A8.net / もしもアフィリエイト / バリューコマース等）で以下の案件に提携承認されたら、`src/config/monetization.ts` の `url` を貼って `enabled: true` に変えてプッシュするだけで、全ツールの結果下にPRボタンが自動表示されます。
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `carAppraisal`：車買取一括査定（乗り続け vs 乗り換えツール）
+- `tireOnline`：タイヤ通販・取付予約（タイヤ互換チェッカー）
+- `mycarLoan`：銀行系マイカーローン比較（残クレ比較ツール）
+- `carInsurance`：自動車保険一括見積もり（ガソリン vs HV vs EV ツール）
