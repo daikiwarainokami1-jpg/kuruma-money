@@ -14,7 +14,7 @@ export const SITE_CONFIG = {
   tagline: "車のお金・買い替え・タイヤ費用の損得シミュレーター",
   description:
     "中古車・買取・タイヤの現場目線で作った、車のお金シミュレーター集。乗り続けvs乗り換え、タイヤサイズ互換・交換費用比較、残クレvs銀行ローン、ガソリンvsハイブリッドvsEVを無料で瞬時に計算。",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://kuruma-money-zzd3.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://kurumamoney.com",
   googleSiteVerification:
     process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
     "3tJO4zC-G5cjTkPzENRVDL3jixeGEk0HdtYp0Outt6g",
