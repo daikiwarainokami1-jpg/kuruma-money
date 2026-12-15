@@ -15,7 +15,9 @@ export const SITE_CONFIG = {
   description:
     "中古車・買取・タイヤの現場目線で作った、車のお金シミュレーター集。乗り続けvs乗り換え、タイヤサイズ互換・交換費用比較、残クレvs銀行ローン、ガソリンvsハイブリッドvsEVを無料で瞬時に計算。",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://kuruma-money-zzd3.vercel.app",
-  googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
+  googleSiteVerification:
+    process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+    "3tJO4zC-G5cjTkPzENRVDL3jixeGEk0HdtYp0Outt6g",
   operatorName: "クルマネ編集部（自動車・タイヤ実務経験者運営）",
   contactUrl: "https://github.com/daikiwarainokami1-jpg/kuruma-money/issues",
 } as const;
