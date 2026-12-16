@@ -9,6 +9,14 @@
  *   リンク切れや未完成表記によるAdSense/ASP審査の減点を防ぎます。
  */
 
+export interface AffiliateBanner {
+  href: string;
+  imgSrc: string;
+  width: number;
+  height: number;
+  pixelSrc: string;
+}
+
 export interface AffiliateOffer {
   id: string;
   enabled: boolean;
@@ -17,6 +25,7 @@ export interface AffiliateOffer {
   description: string;
   ctaLabel: string;
   url: string;
+  banner?: AffiliateBanner;
   note: string;
 }
 
@@ -61,13 +70,21 @@ export const AFFILIATE_OFFERS: Record<
   },
   carInsurance: {
     id: "car-insurance",
-    enabled: false,
+    enabled: true,
     badge: "PR・自動車保険の見直し",
     title: "乗り換え・更新タイミングで自動車保険を一括比較",
     description:
       "車両入替やハイブリッド・EVへの乗り換え時は保険料が大きく変わりやすいタイミングです。同条件で複数社を比べると年間1〜3万円下がるケースがあります。",
     ctaLabel: "自動車保険を無料で一括見積もり",
-    url: "",
-    note: "※アフィリエイトリンク設定後にボタンが表示されます（src/config/monetization.ts）",
+    url: "https://px.a8.net/svt/ejp?a8mat=4BIRAI+1I6GTU+3RU+BZGEP",
+    banner: {
+      href: "https://px.a8.net/svt/ejp?a8mat=4BIRAI+1I6GTU+3RU+BZGEP",
+      imgSrc:
+        "https://www24.a8.net/svt/bgt?aid=261215658091&wid=001&eno=01&mid=s00000000489002013000&mc=1",
+      width: 468,
+      height: 60,
+      pixelSrc: "https://www17.a8.net/0.gif?a8mat=4BIRAI+1I6GTU+3RU+BZGEP",
+    },
+    note: "※A8.net自動車保険一括見積もりバナー設定済み",
   },
 };
