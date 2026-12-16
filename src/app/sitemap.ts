@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { SITE_CONFIG, TOOLS } from "@/config/site";
 import { GUIDES } from "@/config/guides";
+import { CAR_MODELS } from "@/config/cars";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = "2026-12-15";
+  const lastModified = "2026-12-16";
   const base = SITE_CONFIG.url.replace(/\/$/, "");
 
   return [
@@ -18,6 +19,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly" as const,
       priority: 0.9,
+    })),
+    {
+      url: `${base}/cars`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    ...CAR_MODELS.map((car) => ({
+      url: `${base}/cars/${car.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
     })),
     {
       url: `${base}/guides`,

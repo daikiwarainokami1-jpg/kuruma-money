@@ -50,8 +50,15 @@ const INITIAL: TireInput = {
   bringInLaborTotalYen: 14000,
 };
 
-export function TireCheckerSimulator() {
-  const [input, setInput] = useState<TireInput>(INITIAL);
+interface TireCheckerSimulatorProps {
+  initialInput?: Partial<TireInput>;
+}
+
+export function TireCheckerSimulator({ initialInput }: TireCheckerSimulatorProps = {}) {
+  const [input, setInput] = useState<TireInput>(() => ({
+    ...INITIAL,
+    ...initialInput,
+  }));
   const update = <K extends keyof TireInput>(key: K, val: TireInput[K]) =>
     setInput((prev) => ({ ...prev, [key]: val }));
 

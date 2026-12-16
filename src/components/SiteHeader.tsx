@@ -42,6 +42,16 @@ export function SiteHeader() {
             );
           })}
           <Link
+            href="/cars"
+            className={`rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
+              pathname.startsWith("/cars")
+                ? "bg-[#0f2942] text-white"
+                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+            }`}
+          >
+            車種別ガイド
+          </Link>
+          <Link
             href="/guides"
             className={`rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
               pathname.startsWith("/guides")
@@ -79,6 +89,16 @@ export function SiteHeader() {
             </Link>
           );
         })}
+        <Link
+          href="/cars"
+          className={`shrink-0 rounded-md px-2.5 py-1.5 text-xs font-bold transition-colors ${
+            pathname.startsWith("/cars")
+              ? "bg-[#0f2942] text-white"
+              : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+          }`}
+        >
+          車種別ガイド
+        </Link>
         <Link
           href="/guides"
           className={`shrink-0 rounded-md px-2.5 py-1.5 text-xs font-bold transition-colors ${

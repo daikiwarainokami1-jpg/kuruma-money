@@ -42,6 +42,11 @@ export function SiteFooter() {
             </h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
+                <Link href="/cars" className="text-slate-700 hover:text-[#0e7c5a]">
+                  人気車種別タイヤ・買い替えガイド
+                </Link>
+              </li>
+              <li>
                 <Link href="/guides" className="text-slate-700 hover:text-[#0e7c5a]">
                   現場の解説コラム一覧
                 </Link>

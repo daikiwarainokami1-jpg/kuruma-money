@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE_CONFIG, TOOLS } from "@/config/site";
 import { GUIDES } from "@/config/guides";
+import { CAR_MODELS } from "@/config/cars";
 
 export default function HomePage() {
   const siteJsonLd = {
@@ -140,6 +141,50 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      {/* Popular Car Models Section */}
+      <section className="mx-auto max-w-6xl px-4 pb-6 pt-8 sm:px-6">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
+              人気車種別のタイヤ互換・買い替えガイド
+            </h2>
+            <p className="jp-lead mt-1 text-sm text-slate-600">
+              純正・定番互換サイズが最初から入力された車種別チェッカーです。
+            </p>
+          </div>
+          <Link
+            href="/cars"
+            className="shrink-0 text-xs font-bold text-[#0e7c5a] hover:underline sm:text-sm"
+          >
+            一覧を見る →
+          </Link>
+        </div>
+
+        <div className="mt-5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          {CAR_MODELS.map((car) => (
+            <Link
+              key={car.slug}
+              href={`/cars/${car.slug}`}
+              className="group rounded-xl border border-slate-200 bg-white p-4 transition-all hover:border-[#0f2942] hover:shadow-sm"
+            >
+              <div className="flex items-center justify-between gap-2 text-[11px]">
+                <span className="rounded bg-slate-100 px-2 py-0.5 font-bold text-slate-700">
+                  {car.category}
+                </span>
+                <span className="num text-slate-400">{car.modelCodes}</span>
+              </div>
+              <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-[#0f2942]">
+                {car.name}
+              </h3>
+              <p className="num mt-1 text-xs font-bold text-[#0e7c5a]">
+                {car.oemSizeLabel.split(" ")[0]} → {car.altSizeLabel.split(" ")[0]}
+              </p>
+              <p className="mt-1 text-[11px] text-slate-500">{car.tireChangeScenario}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Guides Section */}
       <section className="mx-auto max-w-6xl px-4 pb-6 pt-8 sm:px-6">
         <div className="flex items-end justify-between gap-4">
