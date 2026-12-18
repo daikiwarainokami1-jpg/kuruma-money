@@ -37,6 +37,15 @@ const A8_BANNERS: A8BannerItem[] = [
     height: 250,
     pixelSrc: "https://www19.a8.net/0.gif?a8mat=4BIRAI+13AMPE+4WSG+5ZMCH",
   },
+  {
+    id: "a8-banner-4",
+    href: "https://px.a8.net/svt/ejp?a8mat=4BIRAI+1PBO36+2PS+1HNDBL",
+    imgSrc:
+      "https://www29.a8.net/svt/bgt?aid=261215658103&wid=001&eno=01&mid=s00000000352009011000&mc=1",
+    width: 468,
+    height: 60,
+    pixelSrc: "https://www11.a8.net/0.gif?a8mat=4BIRAI+1PBO36+2PS+1HNDBL",
+  },
 ];
 
 export function A8BannerStrip() {
@@ -51,11 +60,12 @@ export function A8BannerStrip() {
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-6">
           {A8_BANNERS.map((banner) => (
-            <div key={banner.id} className="inline-flex items-center justify-center">
+            <div key={banner.id} className="inline-flex max-w-full items-center justify-center">
               <a
                 href={banner.href}
                 rel="nofollow noopener noreferrer sponsored"
                 target="_blank"
+                className="inline-block max-w-full"
               >
                 <img
                   src={banner.imgSrc}
@@ -63,7 +73,7 @@ export function A8BannerStrip() {
                   height={banner.height}
                   alt=""
                   loading="lazy"
-                  className="block rounded"
+                  className="block h-auto max-w-full rounded"
                 />
               </a>
               <img
