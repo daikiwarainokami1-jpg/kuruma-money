@@ -44,7 +44,7 @@ export function OfferCard({ offerKey }: OfferCardProps) {
               src={offer.banner.imgSrc}
               width={offer.banner.width}
               height={offer.banner.height}
-              alt=""
+              alt={offer.banner.alt}
               loading="lazy"
               className="block h-auto max-w-full rounded border border-slate-200 bg-white"
             />
@@ -66,6 +66,10 @@ export function OfferCard({ offerKey }: OfferCardProps) {
         >
           {offer.ctaLabel} →
         </a>
+      )}
+
+      {offer.prNote && (
+        <p className="mt-2.5 text-[11px] font-medium text-slate-600">{offer.prNote}</p>
       )}
     </aside>
   );

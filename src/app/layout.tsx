@@ -5,7 +5,6 @@ import { SITE_CONFIG } from "@/config/site";
 import { ADSENSE_PUBLISHER_ID } from "@/config/monetization";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { A8BannerStrip } from "@/components/A8BannerStrip";
 
 const notoSansJp = Noto_Sans_JP({
   variable: "--font-noto-sans-jp",
@@ -89,7 +88,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <SiteHeader />
         <main className="flex-1">{children}</main>
-        <A8BannerStrip />
         <SiteFooter />
       </body>
     </html>

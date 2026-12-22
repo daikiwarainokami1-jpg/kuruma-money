@@ -15,6 +15,7 @@ export interface AffiliateBanner {
   width: number;
   height: number;
   pixelSrc: string;
+  alt: string;
 }
 
 export interface AffiliateOffer {
@@ -26,7 +27,7 @@ export interface AffiliateOffer {
   ctaLabel: string;
   url: string;
   banner?: AffiliateBanner;
-  note: string;
+  prNote: string;
 }
 
 export const ADSENSE_PUBLISHER_ID = "ca-pub-5467841136914389";
@@ -42,9 +43,9 @@ export const AFFILIATE_OFFERS: Record<
     title: "まずは今の車の「正確な買取相場」を確認しておく",
     description:
       "ディーラー下取りと買取専門店では10万〜30万円以上差がつくことも珍しくありません。車検を通す前に相場だけ把握しておくと、乗り換え判断の精度が一気に上がります。",
-    ctaLabel: "無料で買取相場を調べてみる",
+    ctaLabel: "この売却額が本当か、無料査定で確認する",
     url: "",
-    note: "※アフィリエイトリンク設定後にボタンが表示されます（src/config/monetization.ts）",
+    prNote: "PR｜査定額は車両状態で変わります。まずは相場確認だけでもOK",
   },
   tireOnline: {
     id: "tire-online",
@@ -53,9 +54,9 @@ export const AFFILIATE_OFFERS: Record<
     title: "タイヤはネット購入＋近所の取付店予約で数万円安くなる",
     description:
       "適合サイズが決まったら、タイヤ通販と提携工場への直送取付予約をセットで使うと、店頭定価より2〜4万円ほど安く済むケースが多くあります。",
-    ctaLabel: "適合サイズのタイヤ価格を見る",
+    ctaLabel: "このサイズの最安値と取付店を探す",
     url: "",
-    note: "※アフィリエイトリンク設定後にボタンが表示されます（src/config/monetization.ts）",
+    prNote: "PR｜タイヤ直送＋定額取付予約で総額を固定できます",
   },
   mycarLoan: {
     id: "mycar-loan",
@@ -64,9 +65,9 @@ export const AFFILIATE_OFFERS: Record<
     title: "ディーラー契約前に銀行系マイカーローンの仮審査で金利比較",
     description:
       "残クレやディーラーローン（年利4〜8%）と銀行系（年利1.5〜3%）では総利息が大きく変わります。仮審査は無料で、見積もり段階の比較材料として使えます。",
-    ctaLabel: "低金利マイカーローンを比較する",
+    ctaLabel: "銀行マイカーローンの金利を比較する",
     url: "",
-    note: "※アフィリエイトリンク設定後にボタンが表示されます（src/config/monetization.ts）",
+    prNote: "PR｜総利息の差は借入前に比べるのが一番効きます",
   },
   carInsurance: {
     id: "car-insurance",
@@ -84,7 +85,8 @@ export const AFFILIATE_OFFERS: Record<
       width: 468,
       height: 60,
       pixelSrc: "https://www17.a8.net/0.gif?a8mat=4BIRAI+1I6GTU+3RU+BZGEP",
+      alt: "PR：自動車保険一括見積もりサービス公式サイト",
     },
-    note: "※A8.net自動車保険一括見積もりバナー設定済み",
+    prNote: "PR｜車両入替・更新前に複数社の保険料を無料比較できます",
   },
 };

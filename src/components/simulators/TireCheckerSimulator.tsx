@@ -250,7 +250,7 @@ export function TireCheckerSimulator({ initialInput }: TireCheckerSimulatorProps
                 value={input.shopTirePriceYen}
                 min={5000}
                 max={60000}
-                step={500}
+                step={100}
                 unit="円/本"
                 onChange={(v) => update("shopTirePriceYen", v)}
               />
@@ -270,7 +270,7 @@ export function TireCheckerSimulator({ initialInput }: TireCheckerSimulatorProps
                 value={input.onlineTirePriceYen}
                 min={3000}
                 max={50000}
-                step={500}
+                step={100}
                 unit="円/本"
                 onChange={(v) => update("onlineTirePriceYen", v)}
               />
