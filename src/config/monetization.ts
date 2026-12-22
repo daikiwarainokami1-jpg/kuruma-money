@@ -26,6 +26,8 @@ export interface AffiliateOffer {
   description: string;
   ctaLabel: string;
   url: string;
+  secondaryCtaLabel?: string;
+  secondaryUrl?: string;
   banner?: AffiliateBanner;
   prNote: string;
 }
@@ -33,7 +35,7 @@ export interface AffiliateOffer {
 export const ADSENSE_PUBLISHER_ID = "ca-pub-5467841136914389";
 
 export const AFFILIATE_OFFERS: Record<
-  "carAppraisal" | "tireOnline" | "mycarLoan" | "carInsurance",
+  "carAppraisal" | "tireOnline" | "tireGuide" | "mycarLoan" | "carInsurance",
   AffiliateOffer
 > = {
   carAppraisal: {
@@ -49,14 +51,29 @@ export const AFFILIATE_OFFERS: Record<
   },
   tireOnline: {
     id: "tire-online",
-    enabled: false,
-    badge: "PR・タイヤ通販＆取付予約",
-    title: "タイヤはネット購入＋近所の取付店予約で数万円安くなる",
+    enabled: true,
+    badge: "PR・楽天タイヤ＆取付予約",
+    title: "適合サイズが決まったら、楽天のタイヤ価格＆取付店予約をチェック",
     description:
-      "適合サイズが決まったら、タイヤ通販と提携工場への直送取付予約をセットで使うと、店頭定価より2〜4万円ほど安く済むケースが多くあります。",
-    ctaLabel: "このサイズの最安値と取付店を探す",
-    url: "",
-    prNote: "PR｜タイヤ直送＋定額取付予約で総額を固定できます",
+      "楽天市場でのタイヤ購入と「楽天Carタイヤ交換（近所の提携工場へ直送＆定額取付）」を組み合わせると、店頭定価より2〜4万円ほど安く済むケースが多くあります。",
+    ctaLabel: "楽天市場でタイヤ価格を見る",
+    url: "https://a.r10.to/hg98i5",
+    secondaryCtaLabel: "楽天Carタイヤ交換（取付店予約）を見る",
+    secondaryUrl: "https://a.r10.to/hgtkAz",
+    prNote: "PR｜楽天アフィリエイトを利用しています。タイヤ直送＋定額取付予約で総額を抑えられます",
+  },
+  tireGuide: {
+    id: "tire-guide",
+    enabled: true,
+    badge: "PR・楽天タイヤ＆取付予約",
+    title: "タイヤ通販＋近所の取付店予約で交換費用をまとめて節約",
+    description:
+      "楽天市場で適合サイズのタイヤを選び、楽天Carタイヤ交換で近所の整備工場・スタンドへ直送予約すれば、持ち込み割増なしで交換できます。",
+    ctaLabel: "楽天市場でタイヤを探す",
+    url: "https://a.r10.to/hPZzFl",
+    secondaryCtaLabel: "楽天Carタイヤ交換の対応店を見る",
+    secondaryUrl: "https://a.r10.to/hYGms5",
+    prNote: "PR｜楽天アフィリエイトを利用しています。購入前に純正サイズ・ロードインデックスをご確認ください",
   },
   mycarLoan: {
     id: "mycar-loan",

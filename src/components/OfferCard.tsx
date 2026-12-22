@@ -58,14 +58,26 @@ export function OfferCard({ offerKey }: OfferCardProps) {
           />
         </div>
       ) : (
-        <a
-          href={offer.url}
-          target="_blank"
-          rel="nofollow noopener noreferrer sponsored"
-          className="mt-4 inline-flex items-center justify-center rounded-lg bg-[#0e7c5a] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#0b6448]"
-        >
-          {offer.ctaLabel} →
-        </a>
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          <a
+            href={offer.url}
+            target="_blank"
+            rel="nofollow noopener noreferrer sponsored"
+            className="inline-flex items-center justify-center rounded-lg bg-[#0e7c5a] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#0b6448]"
+          >
+            {offer.ctaLabel} →
+          </a>
+          {offer.secondaryUrl && offer.secondaryCtaLabel && (
+            <a
+              href={offer.secondaryUrl}
+              target="_blank"
+              rel="nofollow noopener noreferrer sponsored"
+              className="inline-flex items-center justify-center rounded-lg border border-[#0e7c5a] bg-white px-4 py-2.5 text-sm font-bold text-[#0e7c5a] transition-colors hover:bg-[#ecfdf5]"
+            >
+              {offer.secondaryCtaLabel} →
+            </a>
+          )}
+        </div>
       )}
 
       {offer.prNote && (

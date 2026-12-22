@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GUIDES, getGuideBySlug } from "@/config/guides";
 import { SITE_CONFIG } from "@/config/site";
+import { OfferCard } from "@/components/OfferCard";
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
@@ -157,6 +158,8 @@ export default async function GuideDetailPage({
             {guide.relatedToolLabel} →
           </Link>
         </div>
+
+        {guide.slug === "tire-size-and-saving-guide" && <OfferCard offerKey="tireGuide" />}
       </div>
 
       {/* Other guides */}
