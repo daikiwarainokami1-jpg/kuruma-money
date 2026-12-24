@@ -52,9 +52,13 @@ const INITIAL: TireInput = {
 
 interface TireCheckerSimulatorProps {
   initialInput?: Partial<TireInput>;
+  embeddedMode?: boolean;
 }
 
-export function TireCheckerSimulator({ initialInput }: TireCheckerSimulatorProps = {}) {
+export function TireCheckerSimulator({
+  initialInput,
+  embeddedMode = false,
+}: TireCheckerSimulatorProps = {}) {
   const [input, setInput] = useState<TireInput>(() => ({
     ...INITIAL,
     ...initialInput,
@@ -89,32 +93,34 @@ export function TireCheckerSimulator({ initialInput }: TireCheckerSimulatorProps
 
   return (
     <div className="space-y-6">
-      {/* Quick presets */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
-        <p className="text-xs font-bold text-slate-600">定番サイズのワンクリック入力：</p>
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          {PRESETS.map((p) => (
-            <button
-              key={p.label}
-              type="button"
-              onClick={() =>
-                setInput((prev) => ({
-                  ...prev,
-                  baseWidth: p.base[0],
-                  baseAspect: p.base[1],
-                  baseRim: p.base[2],
-                  targetWidth: p.target[0],
-                  targetAspect: p.target[1],
-                  targetRim: p.target[2],
-                }))
-              }
-              className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-[#0f2942] hover:bg-white hover:text-slate-900"
-            >
-              {p.label}
-            </button>
-          ))}
+      {/* Quick presets (hidden on dedicated car pages to avoid duplicate boilerplate) */}
+      {!embeddedMode && (
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <p className="text-xs font-bold text-slate-600">定番サイズのワンクリック入力：</p>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            {PRESETS.map((p) => (
+              <button
+                key={p.label}
+                type="button"
+                onClick={() =>
+                  setInput((prev) => ({
+                    ...prev,
+                    baseWidth: p.base[0],
+                    baseAspect: p.base[1],
+                    baseRim: p.base[2],
+                    targetWidth: p.target[0],
+                    targetAspect: p.target[1],
+                    targetRim: p.target[2],
+                  }))
+                }
+                className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-[#0f2942] hover:bg-white hover:text-slate-900"
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Input column */}
@@ -440,15 +446,17 @@ export function TireCheckerSimulator({ initialInput }: TireCheckerSimulatorProps
             </div>
           </div>
 
-          <ProAdviceBox
-            roleLabel="パーツ・タイヤの現場視点"
-            title="サイズ変更・ネット購入で失敗しない3つのチェック"
-            points={[
-              "外径が合っていても「ロードインデックス（LI：耐荷重指数）」が純正を下回ると車検に通らない・バーストの原因になります。特にミニバン・SUV・軽バンは必ず純正以上のLIを選んでください。",
-              "スタッドレスは1〜2インチ下げる「インチダウン」にすると、4本で3万〜6万円ほど安くなります。ただしブレーキキャリパーへの干渉確認だけは必須です。",
-              "ネット通販で安く買っても、一般店舗への持ち込みは割増工賃になることがあります。最初から「直送・定額取付予約」に対応した通販を使うと総額を確実に抑えられます。",
-            ]}
-          />
+          {!embeddedMode && (
+            <ProAdviceBox
+              roleLabel="パーツ・タイヤの現場視点"
+              title="サイズ変更・ネット購入で失敗しない3つのチェック"
+              points={[
+                "外径が合っていても「ロードインデックス（LI：耐荷重指数）」が純正を下回ると車検に通らない・バーストの原因になります。特にミニバン・SUV・軽バンは必ず純正以上のLIを選んでください。",
+                "スタッドレスは1〜2インチ下げる「インチダウン」にすると、4本で3万〜6万円ほど安くなります。ただしブレーキキャリパーへの干渉確認だけは必須です。",
+                "ネット通販で安く買っても、一般店舗への持ち込みは割増工賃になることがあります。最初から「直送・定額取付予約」に対応した通販を使うと総額を確実に抑えられます。",
+              ]}
+            />
+          )}
 
           <OfferCard offerKey="tireOnline" />
         </div>

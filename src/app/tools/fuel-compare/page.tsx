@@ -64,6 +64,53 @@ export default function FuelComparePage() {
           </div>
         ))}
       </div>
+
+      <div className="mt-8 border-t border-slate-100 pt-6">
+        <h3 className="text-base font-extrabold text-slate-900">
+          車両価格差50万円（ガソリン220万円 vs HV270万円）の回収年数シミュレーション実例
+        </h3>
+        <p className="jp-lead mt-1.5 text-xs text-slate-600">
+          実燃費をガソリン14km/L・ハイブリッド24km/L、ガソリン単価175円/Lとした場合の年間燃料代差と回収年数目安です。
+        </p>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full min-w-[480px] border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50 text-xs text-slate-600">
+                <th className="px-3 py-2 font-bold">年間走行距離</th>
+                <th className="px-3 py-2 text-right font-bold">ガソリン年間燃料代</th>
+                <th className="px-3 py-2 text-right font-bold">HV年間燃料代</th>
+                <th className="px-3 py-2 text-right font-bold">価格差50万円の回収目安</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
+              <tr>
+                <td className="num px-3 py-2 font-bold text-slate-900">5,000 km</td>
+                <td className="num px-3 py-2 text-right text-slate-700">62,500円</td>
+                <td className="num px-3 py-2 text-right text-slate-700">36,458円</td>
+                <td className="num px-3 py-2 text-right font-bold text-[#b45309]">約19.2年</td>
+              </tr>
+              <tr>
+                <td className="num px-3 py-2 font-bold text-slate-900">10,000 km</td>
+                <td className="num px-3 py-2 text-right text-slate-700">125,000円</td>
+                <td className="num px-3 py-2 text-right text-slate-700">72,917円</td>
+                <td className="num px-3 py-2 text-right font-bold text-slate-900">約9.6年</td>
+              </tr>
+              <tr className="bg-[#ecfdf5]/60">
+                <td className="num px-3 py-2 font-bold text-slate-900">15,000 km</td>
+                <td className="num px-3 py-2 text-right text-slate-700">187,500円</td>
+                <td className="num px-3 py-2 text-right text-slate-700">109,375円</td>
+                <td className="num px-3 py-2 text-right font-extrabold text-[#0e7c5a]">約6.4年</td>
+              </tr>
+              <tr className="bg-[#ecfdf5]/60">
+                <td className="num px-3 py-2 font-bold text-slate-900">20,000 km</td>
+                <td className="num px-3 py-2 text-right text-slate-700">250,000円</td>
+                <td className="num px-3 py-2 text-right text-slate-700">145,833円</td>
+                <td className="num px-3 py-2 text-right font-extrabold text-[#0e7c5a]">約4.8年</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
   );
 

@@ -5,6 +5,13 @@ export interface CarFaqItem {
   answer: string;
 }
 
+export interface CarGradeSizeRow {
+  grade: string;
+  tireSize: string;
+  wheelSpec: string;
+  note: string;
+}
+
 export interface CarModelGuide {
   slug: string;
   name: string;
@@ -20,6 +27,7 @@ export interface CarModelGuide {
   annualTaxLabel: string;
   tireChangeScenario: string;
   initialTireInput: Partial<TireInput>;
+  gradeSizes: CarGradeSizeRow[];
   proPoints: string[];
   resaleNote: string;
   recommendedToolHref: string;
@@ -55,6 +63,26 @@ export const CAR_MODELS: CarModelGuide[] = [
       onlineTirePriceYen: 6200,
       bringInLaborTotalYen: 12000,
     },
+    gradeSizes: [
+      {
+        grade: "N-BOX 標準（G / L / EX・NA）",
+        tireSize: "155/65R14 75S",
+        wheelSpec: "14×4.5J +40 / 4H-100",
+        note: "最も流通量が多く4本セット価格が安い定番サイズ",
+      },
+      {
+        grade: "N-BOX カスタム NA（L等）",
+        tireSize: "155/65R14 75S",
+        wheelSpec: "14×4.5J +40 / 4H-100",
+        note: "15インチ化すると見た目が引き締まり外径差+0.97%で適合",
+      },
+      {
+        grade: "N-BOX カスタム ターボ",
+        tireSize: "165/55R15 75V",
+        wheelSpec: "15×4.5J +45 / 4H-100",
+        note: "スタッドレスは14インチへダウンすると約2〜3万円節約可能",
+      },
+    ],
     proPoints: [
       "N-BOXの標準14インチ（155/65R14）とカスタム純正15インチ（165/55R15）は外径差が+5.4mm（+0.97%）と小さく、メーター誤差の観点では理想的な互換サイズです。40km/h表示時の実速度は約40.4km/hです。",
       "カスタム15インチからスタッドレスで14インチへインチダウンすると、4本合計で2万〜3万円ほど安く抑えられます（※ターボ車はブレーキ干渉がない適合ホイール選択が必須）。",
@@ -104,6 +132,32 @@ export const CAR_MODELS: CarModelGuide[] = [
       onlineTirePriceYen: 10500,
       bringInLaborTotalYen: 14000,
     },
+    gradeSizes: [
+      {
+        grade: "30系・50系 標準（S / A / E）",
+        tireSize: "195/65R15 91S",
+        wheelSpec: "15×6.5J +40 / 5H-100",
+        note: "燃費性能とタイヤ価格の安さが最強の定番サイズ",
+      },
+      {
+        grade: "30系・50系 ツーリングセレクション",
+        tireSize: "215/45R17 87W",
+        wheelSpec: "17×7J +50 / 5H-100",
+        note: "15インチからの換装はLI 91（XL規格）を選ぶと安心",
+      },
+      {
+        grade: "60系（現行）U / Xグレード",
+        tireSize: "195/60R17 90H",
+        wheelSpec: "17×6.5J +40 / 5H-114.3",
+        note: "PCDが114.3へ変更されたため50系以前のホイール流用不可",
+      },
+      {
+        grade: "60系（現行）G / Zグレード",
+        tireSize: "195/50R19 88H",
+        wheelSpec: "19×6.5J +40 / 5H-114.3",
+        note: "特殊サイズで高価なため冬用は17インチへダウンが鉄板",
+      },
+    ],
     proPoints: [
       "30/50系プリウスの195/65R15（外径634.5mm）と215/45R17（外径625.3mm）は差が-1.45%で、どちらも純正採用されている定番の互換サイズです。",
       "60系プリウスの19インチ（195/50R19）は特殊サイズで店頭価格が非常に高いため、冬用スタッドレスは17インチ（195/60R17）へインチダウンするのが圧倒的にお得です。",
@@ -153,6 +207,26 @@ export const CAR_MODELS: CarModelGuide[] = [
       onlineTirePriceYen: 15500,
       bringInLaborTotalYen: 16000,
     },
+    gradeSizes: [
+      {
+        grade: "80系 S / 60系 エレガンス",
+        tireSize: "225/65R17 102H",
+        wheelSpec: "17×7J +35 / 5H-114.3",
+        note: "SUVスタッドレスの王道サイズ。流通量が多く最も安価",
+      },
+      {
+        grade: "80系 G / 60系 プレミアム",
+        tireSize: "225/60R18 100H",
+        wheelSpec: "18×7J +35 / 5H-114.3",
+        note: "17インチ（225/65R17）との外径差はわずか-2.9mm（-0.4%）",
+      },
+      {
+        grade: "80系 Z / Z Leather Package",
+        tireSize: "225/55R19 99V",
+        wheelSpec: "19×7J +35 / 5H-114.3",
+        note: "19インチ夏タイヤは高価。冬は17〜18インチへのダウン推奨",
+      },
+    ],
     proPoints: [
       "225/60R18（外径727.2mm）と225/65R17（外径724.3mm）は外径差わずか-2.9mm（-0.4%）。Zグレードの19インチ（225/55R19）からも17インチへのダウンが可能です。",
       "18・19インチのSUVスタッドレスは店頭で15万〜20万円超になりますが、17インチ（225/65R17）はRAV4・CX-5等と共通の超定番サイズのため流通量が多く、4本で4万〜6万円ほど節約できます。",
@@ -202,6 +276,32 @@ export const CAR_MODELS: CarModelGuide[] = [
       onlineTirePriceYen: 11800,
       bringInLaborTotalYen: 14000,
     },
+    gradeSizes: [
+      {
+        grade: "80系 標準（X / G / V）",
+        tireSize: "195/65R15 91H",
+        wheelSpec: "15×6J +50 / 5H-114.3（ナット）",
+        note: "90系とは外径・固定方式ともに異なるため流用不可",
+      },
+      {
+        grade: "80系 エアロ（Si / ZS）",
+        tireSize: "205/60R16 92H",
+        wheelSpec: "16×6J +50 / 5H-114.3（ナット）",
+        note: "3ナンバーボディ標準。ミニバン専用タイヤで偏摩耗対策",
+      },
+      {
+        grade: "90系 標準（X / G / S-G）",
+        tireSize: "205/60R16 92H",
+        wheelSpec: "16×6J +40 / 5H-114.3（M14ボルト）",
+        note: "90系はハブボルト式へ変更。16インチがコスパ最良",
+      },
+      {
+        grade: "90系 上位（S-Z / Z）",
+        tireSize: "205/55R17 91V",
+        wheelSpec: "17×6J +40 / 5H-114.3（M14ボルト）",
+        note: "16インチとの外径差+0.75%。冬用は16インチへダウン定番",
+      },
+    ],
     proPoints: [
       "90系ノア・ヴォクシーの205/60R16（652.4mm）と205/55R17（657.3mm）は外径差+0.75%で互換性良好です。80系（195/65R15 / 205/55R16）とは外径が異なるため流用時は要注意です。",
       "ミニバンは重心が高くカーブで外側タイヤに強い負荷がかかるため、サイドウォールを強化した「ミニバン専用タイヤ」を選ぶとふらつきが減り寿命も伸びます。",
@@ -251,6 +351,32 @@ export const CAR_MODELS: CarModelGuide[] = [
       onlineTirePriceYen: 16500,
       bringInLaborTotalYen: 16000,
     },
+    gradeSizes: [
+      {
+        grade: "30系 標準（X / S / G / Executive Lounge）",
+        tireSize: "225/60R17 99H",
+        wheelSpec: "17×6.5J +33 / 5H-114.3",
+        note: "乗り心地と交換コストのバランスが最良。冬タイヤ定番",
+      },
+      {
+        grade: "30系 上位（S Cパッケージ / Z G等）",
+        tireSize: "235/50R18 97V",
+        wheelSpec: "18×7.5J +45 / 5H-114.3",
+        note: "17インチとの外径差-1.37%。LI 97〜101（XL）推奨",
+      },
+      {
+        grade: "40系（現行）Zグレード",
+        tireSize: "225/60R18 100H",
+        wheelSpec: "18×7J +40 / 5H-120（ボルト）",
+        note: "PCD120へ変更されたため30系用ホイールは流用不可",
+      },
+      {
+        grade: "40系（現行）ヴェルファイア Z Premier",
+        tireSize: "225/55R19 103H XL",
+        wheelSpec: "19×7J +40 / 5H-120（ボルト）",
+        note: "高耐荷重XL規格必須。冬は17〜18インチへのダウンで大幅節約",
+      },
+    ],
     proPoints: [
       "30系の225/60R17（701.8mm）と235/50R18（692.2mm）は外径差-1.37%で定番互換です。なお40系は225/65R17・225/60R18・225/55R19へと外径が大型化しています。",
       "車両重量が2トンを超えるため、ロードインデックス不足の格安タイヤを履くと車検不適合・異常摩耗・バーストのリスクが一気に高まります。純正以上のLI（またはXL規格）が絶対条件です。",
@@ -300,6 +426,26 @@ export const CAR_MODELS: CarModelGuide[] = [
       onlineTirePriceYen: 11000,
       bringInLaborTotalYen: 14000,
     },
+    gradeSizes: [
+      {
+        grade: "X / G（標準16インチ仕様）",
+        tireSize: "205/65R16 95H",
+        wheelSpec: "16×6.5J +45 / 5H-114.3",
+        note: "外径672.9mm。スタッドレスのダウン先として最安・最有力",
+      },
+      {
+        grade: "Z / Z Adventure / GR SPORT",
+        tireSize: "215/50R18 92V",
+        wheelSpec: "18×7J +50 / 5H-114.3",
+        note: "外径672.2mm。205/65R16と外径差わずか+0.1%で理想互換",
+      },
+      {
+        grade: "社外17インチ運用（参考互換）",
+        tireSize: "215/55R17 94V",
+        wheelSpec: "17×7J +45〜50 / 5H-114.3",
+        note: "外径668.3mm。18インチより乗り心地重視にしたい方に人気",
+      },
+    ],
     proPoints: [
       "ヤリスクロスZの18インチ（215/50R18：外径672.2mm）や215/55R17（668.3mm）から、Xグレード純正の205/65R16（672.9mm）へのインチダウンは外径差+0.7%以内と非常に優秀です。",
       "215/50R18はやや特殊でタイヤ代が高くなりがちですが、スタッドレスを205/65R16に落とすだけで4本あたり3万〜5万円の節約になります。",

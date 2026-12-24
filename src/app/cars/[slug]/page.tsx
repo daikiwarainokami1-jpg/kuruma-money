@@ -134,8 +134,44 @@ export default async function CarDetailPage({
         </div>
       </section>
 
-      {/* Pre-filled Tire Checker Simulator */}
-      <TireCheckerSimulator initialInput={car.initialTireInput} />
+      {/* Pre-filled Tire Checker Simulator (embeddedMode avoids duplicate boilerplate) */}
+      <TireCheckerSimulator initialInput={car.initialTireInput} embeddedMode />
+
+      {/* Unique Grade-by-Grade OEM Tire & Wheel Table */}
+      <section className="mt-10 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+        <h2 className="text-lg font-extrabold text-slate-900">
+          {car.name}（{car.modelCodes}）グレード・年式別 純正タイヤ＆ホイールサイズ早見表
+        </h2>
+        <p className="jp-lead mt-1.5 text-xs text-slate-600 sm:text-sm">
+          同じ{car.name}でも年式・グレード・駆動方式によって純正サイズやホイール固定方式（ナット／ボルト・PCD）が異なります。交換やスタッドレス購入前に実車のドア内側ラベルと合わせてご確認ください。
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50 text-xs text-slate-600">
+                <th className="px-3 py-2.5 font-bold">年式・グレード目安</th>
+                <th className="px-3 py-2.5 font-bold">純正タイヤサイズ</th>
+                <th className="px-3 py-2.5 font-bold">ホイール目安</th>
+                <th className="px-3 py-2.5 font-bold">交換・流用のポイント</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {car.gradeSizes.map((row) => (
+                <tr key={`${row.grade}-${row.tireSize}`}>
+                  <td className="px-3 py-2.5 font-bold text-slate-900">{row.grade}</td>
+                  <td className="num whitespace-nowrap px-3 py-2.5 font-extrabold text-[#0e7c5a]">
+                    {row.tireSize}
+                  </td>
+                  <td className="num whitespace-nowrap px-3 py-2.5 text-xs text-slate-700">
+                    {row.wheelSpec}
+                  </td>
+                  <td className="px-3 py-2.5 text-xs text-slate-600">{row.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       {/* Model-specific Pro Tips & Resale Guide */}
       <div className="mt-10 grid gap-6 lg:grid-cols-12">

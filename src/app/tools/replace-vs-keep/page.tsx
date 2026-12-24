@@ -86,6 +86,30 @@ export default function ReplaceVsKeepPage() {
           </ul>
         </div>
       </div>
+
+      <div className="mt-8 border-t border-slate-100 pt-6">
+        <h3 className="text-base font-extrabold text-slate-900">
+          具体的な計算実例：11年落ちミニバン vs 中古ハイブリッド乗り換え
+        </h3>
+        <div className="mt-3 grid gap-4 md:grid-cols-2">
+          <div className="rounded-lg border border-slate-200 p-4 text-xs leading-relaxed text-slate-700">
+            <p className="font-extrabold text-slate-900">
+              ケースA：年間12,000km走行・車検見積18万円・買取査定45万円
+            </p>
+            <p className="jp-lead mt-1.5">
+              燃費10km/Lのミニバンから燃費22km/L・総額180万円の中古HVへ乗り換えると、初期差額は135万円。毎年のガソリン代・重課税・車検修理費で年間約20万円以上浮くため、<strong>6〜7年目で損益分岐点を超えて乗り換え側が逆転</strong>します。
+            </p>
+          </div>
+          <div className="rounded-lg border border-slate-200 p-4 text-xs leading-relaxed text-slate-700">
+            <p className="font-extrabold text-slate-900">
+              ケースB：年間4,000km走行・車検見積11万円・買取査定10万円
+            </p>
+            <p className="jp-lead mt-1.5">
+              近所の買い物中心で距離が少ない場合はガソリン代の差が年間3万円以下にとどまるため、車両価格差を回収するのに15年以上かかります。<strong>大きな故障がない限り、今の車を乗り続ける方が総支出は大幅にお得</strong>です。
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
   );
 
