@@ -200,12 +200,12 @@ export default function HomePage() {
             href="/guides"
             className="shrink-0 text-xs font-bold text-[#0e7c5a] hover:underline sm:text-sm"
           >
-            すべて見る →
+            すべて見る（全{GUIDES.length}記事） →
           </Link>
         </div>
 
         <div className="mt-5 grid gap-4 md:grid-cols-3">
-          {GUIDES.map((guide) => (
+          {GUIDES.slice(0, 6).map((guide) => (
             <Link
               key={guide.slug}
               href={`/guides/${guide.slug}`}

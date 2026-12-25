@@ -4,7 +4,7 @@ import { GUIDES } from "@/config/guides";
 import { CAR_MODELS } from "@/config/cars";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = "2026-12-16";
+  const lastModified = "2026-12-25";
   const base = SITE_CONFIG.url.replace(/\/$/, "");
 
   return [
@@ -46,6 +46,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     {
       url: `${base}/about`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${base}/contact`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.5,

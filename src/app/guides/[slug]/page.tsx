@@ -159,14 +159,21 @@ export default async function GuideDetailPage({
           </Link>
         </div>
 
-        {guide.slug === "tire-size-and-saving-guide" && <OfferCard offerKey="tireGuide" />}
+        {(guide.slug === "tire-size-and-saving-guide" ||
+          guide.slug === "studless-tire-lifespan-guide") && <OfferCard offerKey="tireGuide" />}
+        {guide.slug === "car-insurance-saving-guide" && <OfferCard offerKey="carInsurance" />}
       </div>
 
       {/* Other guides */}
       <section className="mt-10">
-        <h2 className="text-base font-extrabold text-slate-900">あわせて読みたい解説コラム</h2>
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-base font-extrabold text-slate-900">あわせて読みたい解説コラム</h2>
+          <Link href="/guides" className="text-xs font-bold text-[#0e7c5a] hover:underline">
+            全{GUIDES.length}記事一覧 →
+          </Link>
+        </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {otherGuides.map((g) => (
+          {otherGuides.slice(0, 4).map((g) => (
             <Link
               key={g.slug}
               href={`/guides/${g.slug}`}

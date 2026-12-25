@@ -57,6 +57,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/contact" className="text-slate-700 hover:text-[#0e7c5a]">
+                  お問い合わせ
+                </Link>
+              </li>
+              <li>
                 <Link href="/privacy" className="text-slate-700 hover:text-[#0e7c5a]">
                   プライバシーポリシー・免責事項
                 </Link>
