@@ -70,16 +70,16 @@ export function TireCheckerSimulator({
 
   const statusStyles = {
     ok: {
-      box: "border-[#a7f3d0] bg-[#ecfdf5] text-[#065f46]",
-      badge: "bg-[#0e7c5a] text-white",
+      pill: "border-emerald-400/35 bg-emerald-400/20 text-emerald-300",
+      accent: "#34d399",
     },
     caution: {
-      box: "border-amber-300 bg-[#fffbeb] text-[#92400e]",
-      badge: "bg-[#b45309] text-white",
+      pill: "border-amber-400/35 bg-amber-400/20 text-amber-300",
+      accent: "#fbbf24",
     },
     ng: {
-      box: "border-red-300 bg-[#fef2f2] text-[#991b1b]",
-      badge: "bg-[#b91c1c] text-white",
+      pill: "border-rose-400/35 bg-rose-400/20 text-rose-300",
+      accent: "#fb7185",
     },
   }[result.status];
 
@@ -92,11 +92,11 @@ export function TireCheckerSimulator({
   const targetRimR = ((input.targetRim * 25.4) / 2) * scale;
 
   return (
-    <div className="space-y-6">
+    <div className={`space-y-5 ${embeddedMode ? "" : "pb-20 lg:pb-0"}`}>
       {/* Quick presets (hidden on dedicated car pages to avoid duplicate boilerplate) */}
       {!embeddedMode && (
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-bold text-slate-600">定番サイズのワンクリック入力：</p>
+        <div className="km-bento p-4">
+          <p className="text-xs font-extrabold text-slate-600">定番サイズのワンクリック入力：</p>
           <div className="mt-2.5 flex flex-wrap gap-2">
             {PRESETS.map((p) => (
               <button
@@ -113,7 +113,7 @@ export function TireCheckerSimulator({
                     targetRim: p.target[2],
                   }))
                 }
-                className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-[#0f2942] hover:bg-white hover:text-slate-900"
+                className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 transition-all hover:border-emerald-500 hover:bg-emerald-50/50 hover:text-emerald-800 cursor-pointer"
               >
                 {p.label}
               </button>
@@ -122,12 +122,17 @@ export function TireCheckerSimulator({
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid items-start gap-6 lg:grid-cols-12">
         {/* Input column */}
         <div className="space-y-5 lg:col-span-5">
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
-            <h2 className="text-sm font-extrabold text-slate-900">1. 純正タイヤサイズ</h2>
-            <p className="mt-1 text-xs text-slate-500">
+          <div className="km-bento p-5 sm:p-6">
+            <div className="flex items-center gap-3">
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0b1324] text-xs font-extrabold text-white">
+                01
+              </span>
+              <h2 className="text-sm font-extrabold text-slate-950">純正タイヤサイズ</h2>
+            </div>
+            <p className="mt-2 text-xs text-slate-600">
               運転席ドア内側の空気圧ラベルまたは今のタイヤ側面の数字（例：205/55R16）
             </p>
             <div className="mt-4 grid grid-cols-3 gap-2.5">
@@ -139,7 +144,7 @@ export function TireCheckerSimulator({
                   id="baseWidth"
                   value={input.baseWidth}
                   onChange={(e) => update("baseWidth", Number(e.target.value))}
-                  className="num mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm font-bold text-slate-900"
+                  className="num mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-sm font-extrabold text-slate-950 focus:border-emerald-600 focus:bg-white focus:outline-none"
                 >
                   {WIDTHS.map((w) => (
                     <option key={w} value={w}>
@@ -156,7 +161,7 @@ export function TireCheckerSimulator({
                   id="baseAspect"
                   value={input.baseAspect}
                   onChange={(e) => update("baseAspect", Number(e.target.value))}
-                  className="num mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm font-bold text-slate-900"
+                  className="num mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-sm font-extrabold text-slate-950 focus:border-emerald-600 focus:bg-white focus:outline-none"
                 >
                   {ASPECTS.map((a) => (
                     <option key={a} value={a}>
@@ -173,7 +178,7 @@ export function TireCheckerSimulator({
                   id="baseRim"
                   value={input.baseRim}
                   onChange={(e) => update("baseRim", Number(e.target.value))}
-                  className="num mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm font-bold text-slate-900"
+                  className="num mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-sm font-extrabold text-slate-950 focus:border-emerald-600 focus:bg-white focus:outline-none"
                 >
                   {RIMS.map((r) => (
                     <option key={r} value={r}>
@@ -185,9 +190,14 @@ export function TireCheckerSimulator({
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
-            <h2 className="text-sm font-extrabold text-slate-900">2. 変更候補サイズ</h2>
-            <p className="mt-1 text-xs text-slate-500">
+          <div className="km-bento p-5 sm:p-6">
+            <div className="flex items-center gap-3">
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-sky-600 text-xs font-extrabold text-white">
+                02
+              </span>
+              <h2 className="text-sm font-extrabold text-slate-950">変更候補サイズ</h2>
+            </div>
+            <p className="mt-2 text-xs text-slate-600">
               インチアップ・インチダウン（スタッドレス等）で検討中のサイズ
             </p>
             <div className="mt-4 grid grid-cols-3 gap-2.5">
@@ -199,7 +209,7 @@ export function TireCheckerSimulator({
                   id="targetWidth"
                   value={input.targetWidth}
                   onChange={(e) => update("targetWidth", Number(e.target.value))}
-                  className="num mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm font-bold text-slate-900"
+                  className="num mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-sm font-extrabold text-slate-950 focus:border-emerald-600 focus:bg-white focus:outline-none"
                 >
                   {WIDTHS.map((w) => (
                     <option key={w} value={w}>
@@ -216,7 +226,7 @@ export function TireCheckerSimulator({
                   id="targetAspect"
                   value={input.targetAspect}
                   onChange={(e) => update("targetAspect", Number(e.target.value))}
-                  className="num mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm font-bold text-slate-900"
+                  className="num mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-sm font-extrabold text-slate-950 focus:border-emerald-600 focus:bg-white focus:outline-none"
                 >
                   {ASPECTS.map((a) => (
                     <option key={a} value={a}>
@@ -233,7 +243,7 @@ export function TireCheckerSimulator({
                   id="targetRim"
                   value={input.targetRim}
                   onChange={(e) => update("targetRim", Number(e.target.value))}
-                  className="num mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm font-bold text-slate-900"
+                  className="num mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-sm font-extrabold text-slate-950 focus:border-emerald-600 focus:bg-white focus:outline-none"
                 >
                   {RIMS.map((r) => (
                     <option key={r} value={r}>
@@ -245,10 +255,15 @@ export function TireCheckerSimulator({
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
-            <h2 className="mb-4 text-sm font-extrabold text-slate-900">
-              3. タイヤ4本交換コスト比較（店頭 vs ネット通販）
-            </h2>
+          <div className="km-bento p-5 sm:p-6">
+            <div className="mb-4 flex items-center gap-3 border-b border-slate-100 pb-3.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-900 text-xs font-extrabold text-white">
+                03
+              </span>
+              <h2 className="text-sm font-extrabold text-slate-950">
+                タイヤ4本交換コスト比較（店頭 vs ネット通販）
+              </h2>
+            </div>
             <div className="space-y-4">
               <SliderField
                 id="shopTirePriceYen"
@@ -294,114 +309,111 @@ export function TireCheckerSimulator({
           </div>
         </div>
 
-        {/* Result column */}
-        <div className="space-y-5 lg:col-span-7">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-            <div className={`rounded-xl border p-4 ${statusStyles.box}`}>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className={`rounded px-2.5 py-0.5 text-xs font-extrabold ${statusStyles.badge}`}>
-                  {result.statusLabel}
-                </span>
-                <span className="num text-xs font-bold">
-                  {input.baseWidth}/{input.baseAspect}R{input.baseRim} → {input.targetWidth}/
-                  {input.targetAspect}R{input.targetRim}
-                </span>
-              </div>
-              <p className="mt-2 text-xs leading-relaxed">{result.statusDetail}</p>
+        {/* Sticky Dark Cockpit Result Column */}
+        <div id="sim-result" className="space-y-5 lg:sticky lg:top-24 lg:col-span-7">
+          <div className="km-cockpit p-5 text-white sm:p-7">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="num text-xs font-extrabold tracking-wide text-slate-300">
+                {input.baseWidth}/{input.baseAspect}R{input.baseRim} → {input.targetWidth}/
+                {input.targetAspect}R{input.targetRim}
+              </span>
+              <span className={`rounded-full border px-3 py-0.5 text-xs font-extrabold ${statusStyles.pill}`}>
+                {result.statusLabel}
+              </span>
             </div>
+            <p className="mt-2 text-xs leading-relaxed text-slate-300">{result.statusDetail}</p>
 
             <div className="mt-5 grid items-center gap-5 sm:grid-cols-12">
-              {/* Visual comparison diagram */}
-              <div className="flex flex-col items-center rounded-xl border border-slate-100 bg-slate-50 p-4 sm:col-span-5">
+              {/* Glowing Wheel Comparison Diagram */}
+              <div className="flex flex-col items-center rounded-2xl border border-white/10 bg-black/25 p-4 sm:col-span-5">
                 <svg viewBox="0 0 210 210" className="h-44 w-44" role="img" aria-label="タイヤ外径比較図">
-                  {/* Base tire dashed outline */}
                   <circle
                     cx="105"
                     cy="105"
                     r={baseOuterR}
                     fill="none"
-                    stroke="#0f2942"
-                    strokeWidth="2.5"
+                    stroke="#94a3b8"
+                    strokeWidth="2"
                     strokeDasharray="5 4"
                   />
-                  {/* Target tire body */}
                   <circle
                     cx="105"
                     cy="105"
                     r={targetOuterR}
-                    fill="rgba(14, 124, 90, 0.14)"
-                    stroke="#0e7c5a"
+                    fill="rgba(52, 211, 153, 0.14)"
+                    stroke={statusStyles.accent}
                     strokeWidth="3"
                   />
-                  {/* Target rim */}
                   <circle
                     cx="105"
                     cy="105"
                     r={targetRimR}
-                    fill="#ffffff"
-                    stroke="#0e7c5a"
+                    fill="#0b1324"
+                    stroke={statusStyles.accent}
                     strokeWidth="2"
                   />
-                  {/* Base rim reference */}
                   <circle
                     cx="105"
                     cy="105"
                     r={baseRimR}
                     fill="none"
-                    stroke="#94a3b8"
+                    stroke="rgba(255,255,255,0.35)"
                     strokeWidth="1.5"
                     strokeDasharray="3 3"
                   />
-                  <circle cx="105" cy="105" r="5" fill="#0f2942" />
+                  <circle cx="105" cy="105" r="5" fill={statusStyles.accent} />
                 </svg>
-                <div className="mt-2 flex items-center gap-3 text-[11px] font-bold text-slate-600">
+                <div className="mt-2 flex items-center gap-3 text-[11px] font-bold text-slate-300">
                   <span className="flex items-center gap-1">
-                    <span className="inline-block h-0.5 w-3 border-t-2 border-dashed border-[#0f2942]" />
+                    <span className="inline-block h-0.5 w-3 border-t-2 border-dashed border-slate-400" />
                     純正
                   </span>
                   <span className="flex items-center gap-1">
-                    <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#0e7c5a]" />
+                    <span
+                      className="inline-block h-2.5 w-2.5 rounded-full"
+                      style={{ backgroundColor: statusStyles.accent }}
+                    />
                     変更後
                   </span>
                 </div>
               </div>
 
-              {/* Numeric specs */}
+              {/* Numeric Specs */}
               <div className="grid grid-cols-2 gap-3 sm:col-span-7">
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <p className="text-[11px] font-bold text-slate-500">タイヤ外径</p>
-                  <p className="num mt-1 whitespace-nowrap text-sm font-extrabold text-slate-900 sm:text-[15px]">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3.5">
+                  <p className="text-[11px] font-bold text-slate-300">タイヤ外径</p>
+                  <p className="num mt-1 whitespace-nowrap text-sm font-extrabold text-white sm:text-[15px]">
                     {result.baseDiameterMm} → {result.targetDiameterMm}mm
                   </p>
-                  <p className="text-[11px] text-slate-500">純正 → 変更後</p>
+                  <p className="text-[11px] text-slate-400">純正 → 変更後</p>
                 </div>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <p className="text-[11px] font-bold text-slate-500">外径差 / 変化率</p>
-                  <p className="num mt-1 whitespace-nowrap text-sm font-extrabold text-slate-900 sm:text-[15px]">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3.5">
+                  <p className="text-[11px] font-bold text-slate-300">外径差 / 変化率</p>
+                  <p className="num mt-1 whitespace-nowrap text-sm font-extrabold text-emerald-300 sm:text-[15px]">
                     {result.diffMm >= 0 ? "+" : ""}
                     {result.diffMm}mm
                   </p>
-                  <p className="num text-[11px] font-bold text-slate-600">
+                  <p className="num text-[11px] font-bold text-slate-300">
                     ({result.diffPercent >= 0 ? "+" : ""}
                     {result.diffPercent}%)
                   </p>
                 </div>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <p className="text-[11px] font-bold text-slate-500">40km/h時の実速度</p>
-                  <p className="num mt-1 whitespace-nowrap text-base font-extrabold text-slate-900">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3.5">
+                  <p className="text-[11px] font-bold text-slate-300">40km/h時の実速度</p>
+                  <p className="num mt-1 whitespace-nowrap text-base font-extrabold text-white">
                     {result.actualAt40Kmh} km/h
                   </p>
-                  <p className="num whitespace-nowrap text-[11px] text-slate-500">
+                  <p className="num whitespace-nowrap text-[11px] text-slate-400">
                     100km/h時：{result.actualAt100Kmh} km/h
                   </p>
                 </div>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <p className="text-[11px] font-bold text-slate-500">車高・幅の変化</p>
-                  <p className="num mt-1 whitespace-nowrap text-base font-extrabold text-slate-900">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3.5">
+                  <p className="text-[11px] font-bold text-slate-300">車高・幅の変化</p>
+                  <p className="num mt-1 whitespace-nowrap text-base font-extrabold text-white">
                     車高 {result.rideHeightDiffMm >= 0 ? "+" : ""}
                     {result.rideHeightDiffMm}mm
                   </p>
-                  <p className="num whitespace-nowrap text-[11px] text-slate-500">
+                  <p className="num whitespace-nowrap text-[11px] text-slate-400">
                     タイヤ幅 {result.widthDiffMm >= 0 ? "+" : ""}
                     {result.widthDiffMm}mm
                   </p>
@@ -409,18 +421,18 @@ export function TireCheckerSimulator({
               </div>
             </div>
 
-            {/* Replacement cost comparison */}
-            <div className="mt-6 rounded-xl bg-[#0f2942] p-5 text-white">
+            {/* Replacement cost comparison strip */}
+            <div className="mt-5 rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.10] p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs font-semibold text-slate-300">
+                  <p className="text-xs font-semibold text-emerald-200">
                     タイヤ4本交換トータル費用の差額
                   </p>
-                  <p className="jp-phrase mt-1 text-lg font-extrabold sm:text-2xl">
+                  <p className="jp-phrase mt-1 text-lg font-extrabold text-white sm:text-2xl">
                     {result.savingsYen >= 0 ? (
                       <>
                         <span className="inline-block">ネット購入＋持ち込み交換で </span>
-                        <span className="num inline-block whitespace-nowrap text-[#6ee7b7]">
+                        <span className="num inline-block whitespace-nowrap text-emerald-300">
                           {formatYen(result.savingsYen)}
                         </span>{" "}
                         <span className="inline-block">節約</span>
@@ -428,7 +440,7 @@ export function TireCheckerSimulator({
                     ) : (
                       <>
                         <span className="inline-block">この条件では店頭交換の方が </span>
-                        <span className="num inline-block whitespace-nowrap text-[#fcd34d]">
+                        <span className="num inline-block whitespace-nowrap text-amber-300">
                           {formatYen(Math.abs(result.savingsYen))}
                         </span>{" "}
                         <span className="inline-block">安い</span>
@@ -438,7 +450,7 @@ export function TireCheckerSimulator({
                 </div>
                 <div className="text-left text-xs text-slate-300 sm:text-right">
                   <p className="num whitespace-nowrap">店頭総額：{formatYen(result.shopTotalYen)}</p>
-                  <p className="num whitespace-nowrap font-bold text-[#6ee7b7]">
+                  <p className="num whitespace-nowrap font-extrabold text-emerald-300">
                     ネット総額：{formatYen(result.onlineTotalYen)}
                   </p>
                 </div>
@@ -461,6 +473,29 @@ export function TireCheckerSimulator({
           <OfferCard offerKey="tireOnline" />
         </div>
       </div>
+
+      {/* Mobile Sticky Glass Verdict Bar (standalone tool page only) */}
+      {!embeddedMode && (
+        <div className="fixed inset-x-3 bottom-3 z-40 lg:hidden">
+          <div className="km-cockpit flex items-center justify-between gap-3 px-4 py-3 text-white">
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold text-emerald-300">
+                車検判定：{result.statusLabel}（{result.diffPercent >= 0 ? "+" : ""}
+                {result.diffPercent}%）
+              </p>
+              <p className="num truncate text-sm font-extrabold">
+                ネット節約：{formatYen(Math.max(0, result.savingsYen))}
+              </p>
+            </div>
+            <a
+              href="#sim-result"
+              className="shrink-0 rounded-xl bg-emerald-400 px-3.5 py-2 text-xs font-extrabold text-slate-950"
+            >
+              結果を見る
+            </a>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

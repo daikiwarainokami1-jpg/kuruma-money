@@ -84,27 +84,28 @@ export function ToolPageShell({
       />
 
       {/* Breadcrumb */}
-      <nav aria-label="パンくずリスト" className="mb-4 text-xs text-slate-500">
+      <nav aria-label="パンくずリスト" className="mb-4 text-xs text-slate-600">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>
-            <Link href="/" className="hover:text-slate-800 hover:underline">
+            <Link href="/" className="font-semibold hover:text-slate-950 hover:underline">
               トップ
             </Link>
           </li>
           <li aria-hidden="true">/</li>
-          <li className="font-semibold text-slate-700">{title}</li>
+          <li className="font-bold text-slate-900">{title}</li>
         </ol>
       </nav>
 
       {/* Page Heading */}
-      <header className="mb-7 max-w-3xl">
-        <span className="inline-block rounded bg-slate-200/80 px-2.5 py-0.5 text-xs font-bold text-slate-700">
+      <header className="mb-8 max-w-3xl">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/90 px-3 py-1 text-xs font-extrabold text-emerald-800">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           {category}
         </span>
-        <h1 className="jp-phrase mt-2.5 text-xl font-extrabold leading-snug tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="jp-phrase mt-3 text-2xl font-extrabold leading-snug tracking-tight text-slate-950 sm:text-4xl">
           {title}
         </h1>
-        <p className="jp-lead mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">{lead}</p>
+        <p className="jp-lead mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">{lead}</p>
       </header>
 
       {/* Main Simulator */}
@@ -114,8 +115,8 @@ export function ToolPageShell({
       {seoSection && <div className="mt-12">{seoSection}</div>}
 
       {/* FAQ Section for SEO & user clarity */}
-      <section className="mt-10 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
-        <h2 className="text-lg font-extrabold text-slate-900">よくある質問（計算の前提・目安）</h2>
+      <section className="km-bento mt-10 p-6 sm:p-8">
+        <h2 className="text-lg font-extrabold text-slate-950">よくある質問（計算の前提・目安）</h2>
         <dl className="mt-5 divide-y divide-slate-100">
           {faqs.map((faq) => (
             <div key={faq.question} className="py-4 first:pt-0 last:pb-0">
@@ -130,16 +131,18 @@ export function ToolPageShell({
 
       {/* Internal links to other simulators */}
       <section className="mt-10">
-        <h2 className="text-base font-extrabold text-slate-900">あわせて使えるシミュレーター</h2>
+        <h2 className="text-base font-extrabold text-slate-950">あわせて使えるシミュレーター</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           {relatedTools.map((tool) => (
             <Link
               key={tool.slug}
               href={tool.href}
-              className="group rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-[#0f2942]"
+              className="km-bento km-bento-hover group p-5"
             >
-              <span className="text-[11px] font-bold text-[#0e7c5a]">{tool.category}</span>
-              <h3 className="mt-1 text-sm font-extrabold text-slate-900 group-hover:text-[#0f2942]">
+              <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
+                {tool.category}
+              </span>
+              <h3 className="mt-2.5 text-sm font-extrabold text-slate-950 group-hover:text-emerald-700">
                 {tool.shortTitle}
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{tool.summary}</p>

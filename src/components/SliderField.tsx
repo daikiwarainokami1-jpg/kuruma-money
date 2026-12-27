@@ -1,5 +1,7 @@
 "use client";
 
+import type { CSSProperties } from "react";
+
 interface SliderFieldProps {
   id: string;
   label: string;
@@ -23,13 +25,32 @@ export function SliderField({
   hint,
   onChange,
 }: SliderFieldProps) {
+  const clamped = Math.min(max, Math.max(min, value));
+  const pct = max > min ? ((clamped - min) / (max - min)) * 100 : 0;
+
+  const nudge = (delta: number) => {
+    const raw = value + delta;
+    const rounded = Math.round(raw / step) * step;
+    const decimals = step < 1 ? String(step).split(".")[1]?.length ?? 1 : 0;
+    const fixed = Number(rounded.toFixed(decimals));
+    onChange(Math.min(max, Math.max(min, fixed)));
+  };
+
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-1">
       <div className="flex items-center justify-between gap-2">
-        <label htmlFor={id} className="text-xs font-bold text-slate-700">
+        <label htmlFor={id} className="text-xs font-bold text-slate-800 sm:text-[13px]">
           {label}
         </label>
         <div className="flex shrink-0 items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => nudge(-step)}
+            aria-label={`${label}を減らす`}
+            className="km-step-btn"
+          >
+            −
+          </button>
           <input
             id={id}
             type="number"
@@ -43,24 +64,35 @@ export function SliderField({
                 onChange(parsed);
               }
             }}
-            className="num w-20 rounded-md border border-slate-300 bg-white px-2 py-1 text-right text-sm font-bold text-slate-900 focus:border-[#0f2942] focus:outline-none"
+            className="num w-20 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-right text-sm font-extrabold text-slate-950 transition-colors focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
           />
-          <span className="shrink-0 whitespace-nowrap text-xs font-semibold text-slate-500">
+          <button
+            type="button"
+            onClick={() => nudge(step)}
+            aria-label={`${label}を増やす`}
+            className="km-step-btn"
+          >
+            ＋
+          </button>
+          <span className="min-w-[2.4rem] shrink-0 whitespace-nowrap text-xs font-bold text-slate-600">
             {unit}
           </span>
         </div>
       </div>
-      <input
-        type="range"
-        aria-label={label}
-        value={Math.min(max, Math.max(min, value))}
-        min={min}
-        max={max}
-        step={step}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="km-range"
-      />
-      {hint && <p className="text-[11px] text-slate-500">{hint}</p>}
+      <div className="km-range-wrap">
+        <input
+          type="range"
+          aria-label={label}
+          value={clamped}
+          min={min}
+          max={max}
+          step={step}
+          onChange={(e) => onChange(Number(e.target.value))}
+          style={{ "--pct": `${pct.toFixed(1)}%` } as CSSProperties}
+          className="km-range"
+        />
+      </div>
+      {hint && <p className="text-xs leading-relaxed text-slate-600">{hint}</p>}
     </div>
   );
 }
