@@ -211,6 +211,8 @@ export function LoanCompareSimulator() {
             </div>
           </div>
 
+          <OfferCard offerKey="carInsurance" />
+
           {/* Comparison table in crisp Bento Card */}
           <div className="km-bento p-5 sm:p-6">
             <h3 className="mb-3 text-sm font-extrabold text-slate-950">3プランの支払内訳比較</h3>
@@ -264,8 +266,6 @@ export function LoanCompareSimulator() {
               "銀行マイカーローンは自分の名義で購入でき、リセールが高い車種なら3〜5年後に買取専門店で残債以上の価格で売ることも狙えます。",
             ]}
           />
-
-          <OfferCard offerKey="mycarLoan" />
         </div>
       </div>
 

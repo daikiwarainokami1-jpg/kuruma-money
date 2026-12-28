@@ -262,6 +262,8 @@ export function FuelCompareSimulator() {
             </div>
           </div>
 
+          <OfferCard offerKey="carInsurance" />
+
           <ProAdviceBox
             roleLabel="中古車・タイヤの現場視点"
             title="燃費以外で差がつく「中古リセール」と「タイヤ摩耗」のリアル"
@@ -271,8 +273,6 @@ export function FuelCompareSimulator() {
               "EVや重量のあるハイブリッド車は車重が重くトルクも大きいため、ガソリン車よりタイヤの摩耗が早めになります。交換時のタイヤ代も含めて比較すると失敗しません。",
             ]}
           />
-
-          <OfferCard offerKey="carInsurance" />
         </div>
       </div>
 

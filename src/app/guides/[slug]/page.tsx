@@ -145,23 +145,26 @@ export default async function GuideDetailPage({
           </section>
         ))}
 
+        {guide.slug === "tire-size-and-saving-guide" ||
+        guide.slug === "studless-tire-lifespan-guide" ? (
+          <OfferCard offerKey="tireGuide" />
+        ) : (
+          <OfferCard offerKey="carInsurance" />
+        )}
+
         {/* Direct CTA to the corresponding calculator */}
-        <div className="rounded-xl bg-[#0f2942] p-5 text-white">
-          <p className="text-xs font-bold text-[#6ee7b7]">自分の車の条件で今すぐ計算</p>
+        <div className="km-cockpit p-5 text-white sm:p-6">
+          <p className="text-xs font-extrabold text-emerald-300">自分の車の条件で今すぐ計算</p>
           <p className="jp-lead mt-1 text-sm text-slate-200">
             実際の車齢・走行距離・サイズ・金利を入れると、30秒で損得の目安がグラフ表示されます。
           </p>
           <Link
             href={guide.relatedToolHref}
-            className="mt-4 inline-flex items-center justify-center rounded-lg bg-[#0e7c5a] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#0b6448]"
+            className="mt-4 inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 px-5 py-2.5 text-sm font-extrabold text-slate-950 transition-all hover:brightness-105"
           >
             {guide.relatedToolLabel} →
           </Link>
         </div>
-
-        {(guide.slug === "tire-size-and-saving-guide" ||
-          guide.slug === "studless-tire-lifespan-guide") && <OfferCard offerKey="tireGuide" />}
-        {guide.slug === "car-insurance-saving-guide" && <OfferCard offerKey="carInsurance" />}
       </div>
 
       {/* Other guides */}

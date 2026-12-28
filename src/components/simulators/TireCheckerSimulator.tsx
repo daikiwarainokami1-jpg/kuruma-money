@@ -458,6 +458,8 @@ export function TireCheckerSimulator({
             </div>
           </div>
 
+          <OfferCard offerKey="tireOnline" />
+
           {!embeddedMode && (
             <ProAdviceBox
               roleLabel="パーツ・タイヤの現場視点"
@@ -469,8 +471,6 @@ export function TireCheckerSimulator({
               ]}
             />
           )}
-
-          <OfferCard offerKey="tireOnline" />
         </div>
       </div>
 

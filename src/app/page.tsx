@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SITE_CONFIG, TOOLS } from "@/config/site";
 import { GUIDES } from "@/config/guides";
 import { CAR_MODELS } from "@/config/cars";
+import { OfferCard } from "@/components/OfferCard";
 
 export default function HomePage() {
   const siteJsonLd = {
@@ -173,6 +174,25 @@ export default function HomePage() {
               </Link>
             );
           })}
+        </div>
+      </section>
+
+      {/* Prominent Car Saving PR Highlight Section */}
+      <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-700">
+              RECOMMENDED / PR
+            </p>
+            <h2 className="mt-1 text-lg font-extrabold text-slate-950 sm:text-xl">
+              今すぐ車の維持費・タイヤ代を下げられる定番サービス
+            </h2>
+          </div>
+          <span className="text-xs font-semibold text-slate-500">※アフィリエイト広告</span>
+        </div>
+        <div className="grid gap-5 lg:grid-cols-2">
+          <OfferCard offerKey="tireOnline" />
+          <OfferCard offerKey="carInsurance" />
         </div>
       </section>
 

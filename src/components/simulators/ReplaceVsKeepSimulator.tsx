@@ -414,6 +414,8 @@ export function ReplaceVsKeepSimulator() {
             </div>
           </div>
 
+          <OfferCard offerKey="carInsurance" />
+
           <ProAdviceBox
             roleLabel="中古車・買取の現場視点"
             title="シミュレーション数値だけでは見えない「売り時の3大ライン」"
@@ -423,8 +425,6 @@ export function ReplaceVsKeepSimulator() {
               "ディーラー下取りと買取専門店（複数社比較）では、人気車種や低年式車ほど10万〜30万円の差がつくことがあります。上の『今の車の予想売却額』を＋20万円動かしてみると損益分岐点が大きく変わります。",
             ]}
           />
-
-          <OfferCard offerKey="carAppraisal" />
         </div>
       </div>
 

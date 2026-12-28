@@ -6,56 +6,79 @@ interface OfferCardProps {
 }
 
 /**
- * Renders a tasteful PR recommendation box ONLY when configured & enabled in monetization.ts.
- * Supports both official ASP banner tags (with 1x1 tracking pixel) and text CTA links.
+ * Renders a high-visibility, tasteful PR recommendation card when enabled in monetization.ts.
+ * Supports both official ASP banner tags (with 1x1 tracking pixel) and dual CTA buttons.
  */
 export function OfferCard({ offerKey }: OfferCardProps) {
   const offer = AFFILIATE_OFFERS[offerKey];
 
   if (!offer.enabled || (!offer.url && !offer.banner)) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+      <div className="km-bento p-5">
+        <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
           次のアクション目安
         </p>
-        <h3 className="mt-1 text-sm font-extrabold text-slate-900">{offer.title}</h3>
+        <h3 className="mt-1 text-sm font-extrabold text-slate-950">{offer.title}</h3>
         <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{offer.description}</p>
       </div>
     );
   }
 
   return (
-    <aside className="rounded-xl border border-[#a7f3d0] bg-[#ecfdf5] p-5">
-      <span className="inline-block rounded bg-[#0e7c5a] px-2 py-0.5 text-[10px] font-bold text-white">
-        {offer.badge}
-      </span>
-      <h3 className="jp-phrase mt-2 text-base font-extrabold text-slate-900">{offer.title}</h3>
-      <p className="jp-lead mt-1.5 text-xs leading-relaxed text-slate-700">{offer.description}</p>
+    <aside className="relative overflow-hidden rounded-[20px] border-2 border-emerald-500/35 bg-gradient-to-br from-emerald-50/95 via-white to-teal-50/80 p-5 shadow-md shadow-emerald-900/5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-3 py-1 text-[11px] font-extrabold text-white shadow-sm">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
+          {offer.badge}
+        </span>
+        <span className="text-[11px] font-bold text-emerald-800">おすすめ節約アクション</span>
+      </div>
+
+      <h3 className="jp-phrase mt-3 text-base font-extrabold leading-snug text-slate-950 sm:text-lg">
+        {offer.title}
+      </h3>
+      <p className="jp-lead mt-1.5 text-xs leading-relaxed text-slate-700 sm:text-[13px]">
+        {offer.description}
+      </p>
 
       {offer.banner ? (
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <a
-            href={offer.banner.href}
-            rel="nofollow noopener noreferrer sponsored"
-            target="_blank"
-            className="inline-block max-w-full"
-          >
+        <div className="mt-4 space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={offer.banner.href}
+              rel="nofollow noopener noreferrer sponsored"
+              target="_blank"
+              className="inline-block max-w-full transition-transform hover:scale-[1.01]"
+            >
+              <img
+                src={offer.banner.imgSrc}
+                width={offer.banner.width}
+                height={offer.banner.height}
+                alt={offer.banner.alt}
+                loading="lazy"
+                className="block h-auto max-w-full rounded-xl border border-slate-200 bg-white shadow-sm"
+              />
+            </a>
             <img
-              src={offer.banner.imgSrc}
-              width={offer.banner.width}
-              height={offer.banner.height}
-              alt={offer.banner.alt}
-              loading="lazy"
-              className="block h-auto max-w-full rounded border border-slate-200 bg-white"
+              src={offer.banner.pixelSrc}
+              width={1}
+              height={1}
+              alt=""
+              aria-hidden="true"
             />
-          </a>
-          <img
-            src={offer.banner.pixelSrc}
-            width={1}
-            height={1}
-            alt=""
-            aria-hidden="true"
-          />
+          </div>
+          {offer.url && (
+            <div>
+              <a
+                href={offer.url}
+                target="_blank"
+                rel="nofollow noopener noreferrer sponsored"
+                className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-3 text-sm font-extrabold text-white shadow-md shadow-emerald-600/20 transition-all hover:brightness-105"
+              >
+                {offer.ctaLabel} →
+              </a>
+            </div>
+          )}
         </div>
       ) : (
         <div className="mt-4 flex flex-wrap gap-2.5">
@@ -63,7 +86,7 @@ export function OfferCard({ offerKey }: OfferCardProps) {
             href={offer.url}
             target="_blank"
             rel="nofollow noopener noreferrer sponsored"
-            className="inline-flex items-center justify-center rounded-lg bg-[#0e7c5a] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#0b6448]"
+            className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-3 text-sm font-extrabold text-white shadow-md shadow-emerald-600/20 transition-all hover:brightness-105"
           >
             {offer.ctaLabel} →
           </a>
@@ -72,7 +95,7 @@ export function OfferCard({ offerKey }: OfferCardProps) {
               href={offer.secondaryUrl}
               target="_blank"
               rel="nofollow noopener noreferrer sponsored"
-              className="inline-flex items-center justify-center rounded-lg border border-[#0e7c5a] bg-white px-4 py-2.5 text-sm font-bold text-[#0e7c5a] transition-colors hover:bg-[#ecfdf5]"
+              className="inline-flex items-center justify-center rounded-xl border-2 border-emerald-600 bg-white px-5 py-2.5 text-sm font-extrabold text-emerald-800 transition-colors hover:bg-emerald-50"
             >
               {offer.secondaryCtaLabel} →
             </a>
@@ -81,7 +104,7 @@ export function OfferCard({ offerKey }: OfferCardProps) {
       )}
 
       {offer.prNote && (
-        <p className="mt-2.5 text-[11px] font-medium text-slate-600">{offer.prNote}</p>
+        <p className="mt-3 text-[11px] font-semibold text-slate-600">{offer.prNote}</p>
       )}
     </aside>
   );
