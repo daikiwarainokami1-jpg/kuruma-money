@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE_CONFIG, TOOLS } from "@/config/site";
 import { OfferCard } from "@/components/OfferCard";
+import { CarGearShelf } from "@/components/CarGearShelf";
 
 export function SiteFooter() {
   return (
@@ -25,6 +26,7 @@ export function SiteFooter() {
             <OfferCard offerKey="tireOnline" />
             <OfferCard offerKey="carInsurance" />
           </div>
+          <CarGearShelf compact />
         </div>
       </div>
 

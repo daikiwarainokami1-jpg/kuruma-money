@@ -139,3 +139,42 @@ export const AFFILIATE_OFFERS: Record<
     prNote: "PR｜個人・法人どちらも、買い替え・更新前に保険料を無料チェックできます",
   },
 };
+
+export interface CarGearOffer {
+  id: string;
+  badge: string;
+  title: string;
+  description: string;
+  ctaLabel: string;
+  url: string;
+}
+
+export const CAR_GEAR_OFFERS: CarGearOffer[] = [
+  {
+    id: "charging-stand",
+    badge: "車内快適・PR",
+    title: "車載充電スタンド",
+    description:
+      "ナビ代わりにスマホを使うなら必須。配線が散らからず、片手でスッと固定＆充電できて毎日の運転が快適になります。",
+    ctaLabel: "楽天で詳細を見る",
+    url: "https://a.r10.to/hgmByF",
+  },
+  {
+    id: "steering-cover",
+    badge: "内装ケア・PR",
+    title: "ハンドルカバー",
+    description:
+      "経年劣化でテカリやスレが出やすい純正ハンドルを保護。握りやすさアップ＋売却時の内装コンディション維持にも役立ちます。",
+    ctaLabel: "楽天で詳細を見る",
+    url: "https://a.r10.to/h5uhtQ",
+  },
+  {
+    id: "jump-starter",
+    badge: "緊急対策・PR",
+    title: "ジャンプスターター",
+    description:
+      "冬場や年式が古い車の急なバッテリー上がりに。ロードサービス待ちなしで自力始動でき、モバイルバッテリー兼用で1台あると安心です。",
+    ctaLabel: "楽天で詳細を見る",
+    url: "https://a.r10.to/hYnECg",
+  },
+];

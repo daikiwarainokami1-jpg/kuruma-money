@@ -3,6 +3,7 @@ import { SITE_CONFIG, TOOLS } from "@/config/site";
 import { GUIDES } from "@/config/guides";
 import { CAR_MODELS } from "@/config/cars";
 import { OfferCard } from "@/components/OfferCard";
+import { CarGearShelf } from "@/components/CarGearShelf";
 
 export default function HomePage() {
   const siteJsonLd = {
@@ -194,6 +195,7 @@ export default function HomePage() {
           <OfferCard offerKey="tireOnline" />
           <OfferCard offerKey="carInsurance" />
         </div>
+        <CarGearShelf />
       </section>
 
       {/* Why KurumaMoney (Industry trust section) */}
