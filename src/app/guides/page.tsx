@@ -11,27 +11,28 @@ export const metadata: Metadata = {
 
 export default function GuidesIndexPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <nav aria-label="パンくずリスト" className="mb-4 text-xs text-slate-500">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <nav aria-label="パンくずリスト" className="mb-4 text-xs text-slate-600">
         <ol className="flex items-center gap-1.5">
           <li>
-            <Link href="/" className="hover:text-slate-800 hover:underline">
+            <Link href="/" className="font-semibold hover:text-slate-950 hover:underline">
               トップ
             </Link>
           </li>
           <li aria-hidden="true">/</li>
-          <li className="font-semibold text-slate-700">解説コラム</li>
+          <li className="font-bold text-slate-900">解説コラム</li>
         </ol>
       </nav>
 
       <header className="max-w-3xl">
-        <span className="inline-block rounded bg-slate-200/80 px-2.5 py-0.5 text-xs font-bold text-slate-700">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/90 px-3 py-1 text-xs font-extrabold text-emerald-800">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           現場の解説コラム
         </span>
-        <h1 className="jp-phrase mt-2.5 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+        <h1 className="jp-phrase mt-3 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
           車のお金・買い替え・タイヤで損しないための実務ガイド
         </h1>
-        <p className="jp-lead mt-2 text-sm leading-relaxed text-slate-600">
+        <p className="jp-lead mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
           シミュレーターの数字をより正確に活かすために、中古車・買取・パーツ・タイヤの現場でよく相談される判断ポイントをまとめました。
         </p>
       </header>
@@ -41,23 +42,23 @@ export default function GuidesIndexPage() {
           <Link
             key={guide.slug}
             href={`/guides/${guide.slug}`}
-            className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition-all hover:border-[#0f2942] hover:shadow-md"
+            className="km-bento km-bento-hover group flex flex-col justify-between p-6"
           >
             <div>
               <div className="flex items-center justify-between text-xs">
-                <span className="rounded bg-slate-100 px-2 py-0.5 font-bold text-slate-700">
+                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-bold text-slate-700">
                   {guide.category}
                 </span>
-                <span className="num text-slate-400">約{guide.readTimeMin}分</span>
+                <span className="num font-semibold text-slate-500">約{guide.readTimeMin}分</span>
               </div>
-              <h2 className="jp-phrase mt-3 text-base font-extrabold leading-snug text-slate-900 group-hover:text-[#0f2942]">
+              <h2 className="jp-phrase mt-3 text-base font-extrabold leading-snug text-slate-950 group-hover:text-emerald-700">
                 {guide.title}
               </h2>
               <p className="jp-lead mt-2.5 text-xs leading-relaxed text-slate-600">
                 {guide.description}
               </p>
             </div>
-            <p className="mt-5 pt-4 border-t border-slate-100 text-xs font-bold text-[#0e7c5a]">
+            <p className="mt-5 border-t border-slate-100 pt-4 text-xs font-extrabold text-emerald-700">
               記事を読む →
             </p>
           </Link>

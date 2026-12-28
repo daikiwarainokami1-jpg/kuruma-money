@@ -80,57 +80,58 @@ export default async function CarDetailPage({
       />
 
       {/* Breadcrumb */}
-      <nav aria-label="パンくずリスト" className="mb-4 text-xs text-slate-500">
+      <nav aria-label="パンくずリスト" className="mb-4 text-xs text-slate-600">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>
-            <Link href="/" className="hover:text-slate-800 hover:underline">
+            <Link href="/" className="font-semibold hover:text-slate-950 hover:underline">
               トップ
             </Link>
           </li>
           <li aria-hidden="true">/</li>
           <li>
-            <Link href="/cars" className="hover:text-slate-800 hover:underline">
+            <Link href="/cars" className="font-semibold hover:text-slate-950 hover:underline">
               車種別ガイド
             </Link>
           </li>
           <li aria-hidden="true">/</li>
-          <li className="font-semibold text-slate-700">{car.name}</li>
+          <li className="font-bold text-slate-900">{car.name}</li>
         </ol>
       </nav>
 
       {/* Header */}
       <header className="mb-6 max-w-3xl">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="rounded bg-slate-200/80 px-2.5 py-0.5 font-bold text-slate-700">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/90 px-3 py-1 font-extrabold text-emerald-800">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             {car.category}
           </span>
-          <span className="num font-semibold text-slate-500">主な型式：{car.modelCodes}</span>
+          <span className="num font-semibold text-slate-600">主な型式：{car.modelCodes}</span>
         </div>
-        <h1 className="jp-phrase mt-2.5 text-xl font-extrabold leading-snug tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="jp-phrase mt-3 text-2xl font-extrabold leading-snug tracking-tight text-slate-950 sm:text-4xl">
           {car.headline}
         </h1>
-        <p className="jp-lead mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+        <p className="jp-lead mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
           {car.lead}
         </p>
       </header>
 
       {/* Quick Model Spec Strip */}
-      <section className="mb-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-[11px] font-bold text-slate-500">純正タイヤサイズ例</p>
-          <p className="num mt-1 text-sm font-extrabold text-slate-900">{car.oemSizeLabel}</p>
+      <section className="mb-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="km-bento p-4">
+          <p className="text-xs font-bold text-slate-600">純正タイヤサイズ例</p>
+          <p className="num mt-1 text-sm font-extrabold text-slate-950">{car.oemSizeLabel}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-[11px] font-bold text-slate-500">定番互換サイズ例</p>
-          <p className="num mt-1 text-sm font-extrabold text-[#0e7c5a]">{car.altSizeLabel}</p>
+        <div className="km-bento p-4">
+          <p className="text-xs font-bold text-slate-600">定番互換サイズ例</p>
+          <p className="num mt-1 text-sm font-extrabold text-emerald-700">{car.altSizeLabel}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-[11px] font-bold text-slate-500">ロードインデックス目安</p>
-          <p className="num mt-1 text-sm font-extrabold text-slate-900">{car.minLoadIndex}</p>
+        <div className="km-bento p-4">
+          <p className="text-xs font-bold text-slate-600">ロードインデックス目安</p>
+          <p className="num mt-1 text-sm font-extrabold text-slate-950">{car.minLoadIndex}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-[11px] font-bold text-slate-500">自動車税の目安</p>
-          <p className="num mt-1 text-sm font-extrabold text-slate-900">{car.annualTaxLabel}</p>
+        <div className="km-bento p-4">
+          <p className="text-xs font-bold text-slate-600">自動車税の目安</p>
+          <p className="num mt-1 text-sm font-extrabold text-slate-950">{car.annualTaxLabel}</p>
         </div>
       </section>
 
@@ -138,8 +139,8 @@ export default async function CarDetailPage({
       <TireCheckerSimulator initialInput={car.initialTireInput} embeddedMode />
 
       {/* Unique Grade-by-Grade OEM Tire & Wheel Table */}
-      <section className="mt-10 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
-        <h2 className="text-lg font-extrabold text-slate-900">
+      <section className="km-bento mt-10 p-6 sm:p-8">
+        <h2 className="text-lg font-extrabold text-slate-950">
           {car.name}（{car.modelCodes}）グレード・年式別 純正タイヤ＆ホイールサイズ早見表
         </h2>
         <p className="jp-lead mt-1.5 text-xs text-slate-600 sm:text-sm">
@@ -158,8 +159,8 @@ export default async function CarDetailPage({
             <tbody className="divide-y divide-slate-100">
               {car.gradeSizes.map((row) => (
                 <tr key={`${row.grade}-${row.tireSize}`}>
-                  <td className="px-3 py-2.5 font-bold text-slate-900">{row.grade}</td>
-                  <td className="num whitespace-nowrap px-3 py-2.5 font-extrabold text-[#0e7c5a]">
+                  <td className="px-3 py-2.5 font-bold text-slate-950">{row.grade}</td>
+                  <td className="num whitespace-nowrap px-3 py-2.5 font-extrabold text-emerald-700">
                     {row.tireSize}
                   </td>
                   <td className="num whitespace-nowrap px-3 py-2.5 text-xs text-slate-700">
@@ -182,12 +183,12 @@ export default async function CarDetailPage({
             points={car.proPoints}
           />
         </div>
-        <div className="flex flex-col justify-between rounded-xl bg-[#0f2942] p-6 text-white lg:col-span-5">
+        <div className="km-cockpit flex flex-col justify-between p-6 text-white lg:col-span-5">
           <div>
-            <span className="inline-block rounded bg-[#0e7c5a] px-2.5 py-0.5 text-[11px] font-bold text-white">
+            <span className="inline-block rounded-full border border-emerald-400/30 bg-emerald-400/20 px-3 py-0.5 text-[11px] font-extrabold text-emerald-300">
               中古車・買取の現場視点
             </span>
-            <h2 className="jp-phrase mt-2.5 text-base font-extrabold">
+            <h2 className="jp-phrase mt-3 text-base font-extrabold">
               {car.name}の買い替え・リセール判断
             </h2>
             <p className="jp-lead mt-2.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
@@ -196,7 +197,7 @@ export default async function CarDetailPage({
           </div>
           <Link
             href={car.recommendedToolHref}
-            className="mt-5 inline-flex items-center justify-center rounded-lg bg-[#0e7c5a] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#0b6448] sm:text-sm"
+            className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 px-4 py-2.5 text-xs font-extrabold text-slate-950 transition-all hover:brightness-105 sm:text-sm"
           >
             {car.recommendedToolLabel} →
           </Link>
@@ -204,14 +205,14 @@ export default async function CarDetailPage({
       </div>
 
       {/* Model-specific FAQ */}
-      <section className="mt-10 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
-        <h2 className="text-lg font-extrabold text-slate-900">
+      <section className="km-bento mt-10 p-6 sm:p-8">
+        <h2 className="text-lg font-extrabold text-slate-950">
           {car.name}のタイヤ・買い替え よくある質問
         </h2>
         <dl className="mt-5 divide-y divide-slate-100">
           {car.faqs.map((faq) => (
             <div key={faq.question} className="py-4 first:pt-0 last:pb-0">
-              <dt className="text-sm font-extrabold text-slate-900">Q. {faq.question}</dt>
+              <dt className="text-sm font-extrabold text-slate-950">Q. {faq.question}</dt>
               <dd className="jp-lead mt-1.5 text-sm leading-relaxed text-slate-600">
                 {faq.answer}
               </dd>
@@ -222,17 +223,21 @@ export default async function CarDetailPage({
 
       {/* Internal links to other popular car models */}
       <section className="mt-10">
-        <h2 className="text-base font-extrabold text-slate-900">他の人気車種別ガイド</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <h2 className="text-base font-extrabold text-slate-950">他の人気車種別ガイド</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {otherCars.map((c) => (
             <Link
               key={c.slug}
               href={`/cars/${c.slug}`}
-              className="rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-[#0f2942]"
+              className="km-bento km-bento-hover group p-4"
             >
-              <span className="text-[11px] font-bold text-[#0e7c5a]">{c.category}</span>
-              <h3 className="mt-1 text-sm font-extrabold text-slate-900">{c.name}</h3>
-              <p className="num mt-1 text-[11px] text-slate-500">
+              <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
+                {c.category}
+              </span>
+              <h3 className="mt-2 text-sm font-extrabold text-slate-950 group-hover:text-emerald-700">
+                {c.name}
+              </h3>
+              <p className="num mt-1 text-xs font-semibold text-slate-600">
                 {c.oemSizeLabel.split(" ")[0]}
               </p>
             </Link>

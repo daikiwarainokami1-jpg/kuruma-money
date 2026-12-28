@@ -12,19 +12,19 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <nav aria-label="パンくずリスト" className="mb-4 text-xs text-slate-500">
+      <nav aria-label="パンくずリスト" className="mb-4 text-xs text-slate-600">
         <ol className="flex items-center gap-1.5">
           <li>
-            <Link href="/" className="hover:text-slate-800 hover:underline">
+            <Link href="/" className="font-semibold hover:text-slate-950 hover:underline">
               トップ
             </Link>
           </li>
           <li aria-hidden="true">/</li>
-          <li className="font-semibold text-slate-700">運営者情報・計算方針</li>
+          <li className="font-bold text-slate-900">運営者情報・計算方針</li>
         </ol>
       </nav>
 
-      <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
+      <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
         運営者情報・編集・計算方針
       </h1>
       <p className="jp-lead mt-3 text-sm leading-relaxed text-slate-600">
@@ -32,29 +32,29 @@ export default function AboutPage() {
         ）は、中古車・買取・パーツ・タイヤの実務現場に携わる運営者が、「車の買い替え・ローン・タイヤ交換で数十万円の損をしないための判断材料」をわかりやすく提供する無料シミュレーター＆解説メディアです。
       </p>
 
-      <section className="mt-8 rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-base font-extrabold text-slate-900">サイト・運営者概要</h2>
+      <section className="km-bento mt-8 p-6 sm:p-7">
+        <h2 className="text-base font-extrabold text-slate-950">サイト・運営者概要</h2>
         <dl className="mt-4 divide-y divide-slate-100 text-sm">
           <div className="grid gap-1 py-3 sm:grid-cols-3">
-            <dt className="font-bold text-slate-500">サイト名</dt>
-            <dd className="sm:col-span-2 font-semibold text-slate-900">
+            <dt className="font-bold text-slate-600">サイト名</dt>
+            <dd className="font-semibold text-slate-950 sm:col-span-2">
               {SITE_CONFIG.name}（{SITE_CONFIG.englishName}）
             </dd>
           </div>
           <div className="grid gap-1 py-3 sm:grid-cols-3">
-            <dt className="font-bold text-slate-500">運営</dt>
-            <dd className="sm:col-span-2 text-slate-800">{SITE_CONFIG.operatorName}</dd>
+            <dt className="font-bold text-slate-600">運営</dt>
+            <dd className="text-slate-800 sm:col-span-2">{SITE_CONFIG.operatorName}</dd>
           </div>
           <div className="grid gap-1 py-3 sm:grid-cols-3">
-            <dt className="font-bold text-slate-500">実務バックグラウンド</dt>
-            <dd className="jp-lead sm:col-span-2 text-slate-800">
+            <dt className="font-bold text-slate-600">実務バックグラウンド</dt>
+            <dd className="jp-lead text-slate-800 sm:col-span-2">
               中古車販売・買取査定、タイヤ・ホイールサイズ適合および交換実務の経験をもとに、一般ユーザーが迷いやすい「車検前の売り時」「残クレの実質利息」「タイヤ互換と節約方法」を中立な数字で可視化しています。
             </dd>
           </div>
           <div className="grid gap-1 py-3 sm:grid-cols-3">
-            <dt className="font-bold text-slate-500">お問い合わせ</dt>
-            <dd className="sm:col-span-2 text-slate-800">
-              <Link href="/contact" className="font-semibold text-[#0e7c5a] underline">
+            <dt className="font-bold text-slate-600">お問い合わせ</dt>
+            <dd className="text-slate-800 sm:col-span-2">
+              <Link href="/contact" className="font-bold text-emerald-700 underline">
                 お問い合わせページはこちら
               </Link>
             </dd>
@@ -62,8 +62,8 @@ export default function AboutPage() {
         </dl>
       </section>
 
-      <section className="mt-6 rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-base font-extrabold text-slate-900">
+      <section className="km-bento mt-6 p-6 sm:p-7">
+        <h2 className="text-base font-extrabold text-slate-950">
           計算ロジックの根拠・参照基準
         </h2>
         <ul className="mt-3 space-y-3 text-sm leading-relaxed text-slate-700">
@@ -82,15 +82,15 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="mt-6 rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-base font-extrabold text-slate-900">編集・広告掲載ポリシー</h2>
+      <section className="km-bento mt-6 p-6 sm:p-7">
+        <h2 className="text-base font-extrabold text-slate-950">編集・広告掲載ポリシー</h2>
         <p className="jp-lead mt-2.5 text-sm leading-relaxed text-slate-700">
           当サイトは、特定の自動車販売店・買取業者・タイヤメーカー・金融機関に偏らない中立的な試算ツールを提供することを基本方針としています。一部ページでは運営維持のため広告・アフィリエイトプログラム（PR表記あり）を利用していますが、シミュレーターの計算ロジックや解説内容が広告主の意向で歪められることはありません。
         </p>
       </section>
 
-      <div className="mt-8 flex flex-wrap gap-4 text-sm font-bold">
-        <Link href="/" className="text-[#0e7c5a] hover:underline">
+      <div className="mt-8 flex flex-wrap gap-4 text-sm font-extrabold">
+        <Link href="/" className="text-emerald-700 hover:underline">
           ← トップページへ戻る
         </Link>
         <Link href="/privacy" className="text-slate-600 hover:underline">

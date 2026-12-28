@@ -85,44 +85,47 @@ export default async function GuideDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <nav aria-label="パンくずリスト" className="mb-4 text-xs text-slate-500">
+      <nav aria-label="パンくずリスト" className="mb-4 text-xs text-slate-600">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>
-            <Link href="/" className="hover:text-slate-800 hover:underline">
+            <Link href="/" className="font-semibold hover:text-slate-950 hover:underline">
               トップ
             </Link>
           </li>
           <li aria-hidden="true">/</li>
           <li>
-            <Link href="/guides" className="hover:text-slate-800 hover:underline">
+            <Link href="/guides" className="font-semibold hover:text-slate-950 hover:underline">
               解説コラム
             </Link>
           </li>
           <li aria-hidden="true">/</li>
-          <li className="font-semibold text-slate-700">{guide.shortTitle}</li>
+          <li className="font-bold text-slate-900">{guide.shortTitle}</li>
         </ol>
       </nav>
 
-      <header className="border-b border-slate-200 pb-6">
+      <header className="border-b border-slate-200/80 pb-6">
         <div className="flex flex-wrap items-center gap-2.5 text-xs">
-          <span className="rounded bg-slate-200/80 px-2.5 py-0.5 font-bold text-slate-700">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/90 px-3 py-1 font-extrabold text-emerald-800">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             {guide.category}
           </span>
-          <time dateTime={guide.publishedAt} className="num text-slate-500">
+          <time dateTime={guide.publishedAt} className="num font-semibold text-slate-600">
             公開日：{guide.publishedAt}
           </time>
-          <span className="num text-slate-500">読了目安：約{guide.readTimeMin}分</span>
+          <span className="num font-semibold text-slate-600">読了目安：約{guide.readTimeMin}分</span>
         </div>
-        <h1 className="jp-phrase mt-3 text-2xl font-extrabold leading-snug tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="jp-phrase mt-3 text-2xl font-extrabold leading-snug tracking-tight text-slate-950 sm:text-3xl">
           {guide.title}
         </h1>
-        <p className="jp-lead mt-3 text-sm leading-relaxed text-slate-600">{guide.description}</p>
+        <p className="jp-lead mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+          {guide.description}
+        </p>
       </header>
 
-      <div className="mt-8 space-y-8 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+      <div className="km-bento mt-8 space-y-8 p-6 sm:p-8">
         {guide.sections.map((section) => (
           <section key={section.heading}>
-            <h2 className="jp-phrase border-l-4 border-[#0e7c5a] pl-3 text-lg font-extrabold text-slate-900">
+            <h2 className="jp-phrase border-l-4 border-emerald-600 pl-3 text-lg font-extrabold text-slate-950">
               {section.heading}
             </h2>
             <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
@@ -133,10 +136,10 @@ export default async function GuideDetailPage({
               ))}
             </div>
             {section.bullets && (
-              <ul className="mt-4 space-y-2.5 rounded-lg bg-slate-50 p-4 text-sm leading-relaxed text-slate-700">
+              <ul className="mt-4 space-y-2.5 rounded-2xl bg-slate-50 p-4 text-sm leading-relaxed text-slate-700 ring-1 ring-slate-200/60">
                 {section.bullets.map((b, idx) => (
                   <li key={idx} className="flex gap-2.5">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0e7c5a]" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
                     <span className="jp-lead">{b}</span>
                   </li>
                 ))}
@@ -160,7 +163,7 @@ export default async function GuideDetailPage({
           </p>
           <Link
             href={guide.relatedToolHref}
-            className="mt-4 inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 px-5 py-2.5 text-sm font-extrabold text-slate-950 transition-all hover:brightness-105"
+            className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 px-5 py-2.5 text-sm font-extrabold text-slate-950 transition-all hover:brightness-105"
           >
             {guide.relatedToolLabel} →
           </Link>
@@ -170,8 +173,8 @@ export default async function GuideDetailPage({
       {/* Other guides */}
       <section className="mt-10">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-base font-extrabold text-slate-900">あわせて読みたい解説コラム</h2>
-          <Link href="/guides" className="text-xs font-bold text-[#0e7c5a] hover:underline">
+          <h2 className="text-base font-extrabold text-slate-950">あわせて読みたい解説コラム</h2>
+          <Link href="/guides" className="text-xs font-extrabold text-emerald-700 hover:underline">
             全{GUIDES.length}記事一覧 →
           </Link>
         </div>
@@ -180,10 +183,14 @@ export default async function GuideDetailPage({
             <Link
               key={g.slug}
               href={`/guides/${g.slug}`}
-              className="rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-[#0f2942]"
+              className="km-bento km-bento-hover group p-5"
             >
-              <span className="text-[11px] font-bold text-[#0e7c5a]">{g.category}</span>
-              <h3 className="jp-phrase mt-1 text-sm font-extrabold text-slate-900">{g.shortTitle}</h3>
+              <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
+                {g.category}
+              </span>
+              <h3 className="jp-phrase mt-2 text-sm font-extrabold text-slate-950 group-hover:text-emerald-700">
+                {g.shortTitle}
+              </h3>
               <p className="jp-lead mt-1.5 text-xs leading-relaxed text-slate-600">{g.description}</p>
             </Link>
           ))}

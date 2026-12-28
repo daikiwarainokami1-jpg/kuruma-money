@@ -39,7 +39,7 @@ const FAQS = [
 
 export default function TireCheckerPage() {
   const seoSection = (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+    <section className="km-bento p-6 sm:p-8">
       <h2 className="text-lg font-extrabold text-slate-900">
         主要人気車種別：純正タイヤサイズ ＆ 定番インチアップ・ダウン早見表
       </h2>
@@ -64,7 +64,7 @@ export default function TireCheckerPage() {
                 <td className="num whitespace-nowrap px-3 py-2.5 font-semibold text-slate-800">
                   {row.oem}
                 </td>
-                <td className="num whitespace-nowrap px-3 py-2.5 font-semibold text-[#0e7c5a]">
+                <td className="num whitespace-nowrap px-3 py-2.5 font-semibold text-emerald-700">
                   {row.alt}
                 </td>
                 <td className="px-3 py-2.5 text-xs text-slate-600">{row.note}</td>

@@ -47,7 +47,7 @@ const FAQS = [
 
 export default function FuelComparePage() {
   const seoSection = (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+    <section className="km-bento p-6 sm:p-8">
       <h2 className="text-lg font-extrabold text-slate-900">
         年間走行距離別：ガソリン・ハイブリッド・EVの選び方早見表
       </h2>
@@ -58,7 +58,7 @@ export default function FuelComparePage() {
       <div className="mt-5 grid gap-4 md:grid-cols-3">
         {DISTANCE_GUIDE.map((item) => (
           <div key={item.dist} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <p className="num text-xs font-extrabold text-[#0e7c5a]">{item.dist}</p>
+            <p className="num text-xs font-extrabold text-emerald-700">{item.dist}</p>
             <h3 className="mt-1 text-sm font-extrabold text-slate-900">{item.rec}</h3>
             <p className="jp-lead mt-2 text-xs leading-relaxed text-slate-600">{item.reason}</p>
           </div>
@@ -99,13 +99,13 @@ export default function FuelComparePage() {
                 <td className="num px-3 py-2 font-bold text-slate-900">15,000 km</td>
                 <td className="num px-3 py-2 text-right text-slate-700">187,500円</td>
                 <td className="num px-3 py-2 text-right text-slate-700">109,375円</td>
-                <td className="num px-3 py-2 text-right font-extrabold text-[#0e7c5a]">約6.4年</td>
+                <td className="num px-3 py-2 text-right font-extrabold text-emerald-700">約6.4年</td>
               </tr>
               <tr className="bg-[#ecfdf5]/60">
                 <td className="num px-3 py-2 font-bold text-slate-900">20,000 km</td>
                 <td className="num px-3 py-2 text-right text-slate-700">250,000円</td>
                 <td className="num px-3 py-2 text-right text-slate-700">145,833円</td>
-                <td className="num px-3 py-2 text-right font-extrabold text-[#0e7c5a]">約4.8年</td>
+                <td className="num px-3 py-2 text-right font-extrabold text-emerald-700">約4.8年</td>
               </tr>
             </tbody>
           </table>

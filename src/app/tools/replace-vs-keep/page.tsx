@@ -37,7 +37,7 @@ const FAQS = [
 
 export default function ReplaceVsKeepPage() {
   const seoSection = (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+    <section className="km-bento p-6 sm:p-8">
       <h2 className="text-lg font-extrabold text-slate-900">
         13年超でどれくらい上がる？自動車税・重量税の重課早見表
       </h2>
