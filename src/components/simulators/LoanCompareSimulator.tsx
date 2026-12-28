@@ -211,7 +211,7 @@ export function LoanCompareSimulator() {
             </div>
           </div>
 
-          <OfferCard offerKey="carInsurance" />
+          <OfferCard offerKey="carInsuranceSquare" />
 
           {/* Comparison table in crisp Bento Card */}
           <div className="km-bento p-5 sm:p-6">

@@ -67,8 +67,8 @@ export function OfferCard({ offerKey }: OfferCardProps) {
               aria-hidden="true"
             />
           </div>
-          {offer.url && (
-            <div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {offer.url && (
               <a
                 href={offer.url}
                 target="_blank"
@@ -77,8 +77,29 @@ export function OfferCard({ offerKey }: OfferCardProps) {
               >
                 {offer.ctaLabel} →
               </a>
-            </div>
-          )}
+            )}
+            {offer.secondaryUrl && offer.secondaryCtaLabel && (
+              <span className="inline-flex items-center">
+                <a
+                  href={offer.secondaryUrl}
+                  target="_blank"
+                  rel="nofollow noopener noreferrer sponsored"
+                  className="inline-flex items-center justify-center rounded-xl border-2 border-emerald-600 bg-white px-4 py-2.5 text-xs font-extrabold text-emerald-800 transition-colors hover:bg-emerald-50 sm:text-sm"
+                >
+                  {offer.secondaryCtaLabel} →
+                </a>
+                {offer.secondaryPixelSrc && (
+                  <img
+                    src={offer.secondaryPixelSrc}
+                    width={1}
+                    height={1}
+                    alt=""
+                    aria-hidden="true"
+                  />
+                )}
+              </span>
+            )}
+          </div>
         </div>
       ) : (
         <div className="mt-4 flex flex-wrap gap-2.5">
@@ -91,14 +112,25 @@ export function OfferCard({ offerKey }: OfferCardProps) {
             {offer.ctaLabel} →
           </a>
           {offer.secondaryUrl && offer.secondaryCtaLabel && (
-            <a
-              href={offer.secondaryUrl}
-              target="_blank"
-              rel="nofollow noopener noreferrer sponsored"
-              className="inline-flex items-center justify-center rounded-xl border-2 border-emerald-600 bg-white px-5 py-2.5 text-sm font-extrabold text-emerald-800 transition-colors hover:bg-emerald-50"
-            >
-              {offer.secondaryCtaLabel} →
-            </a>
+            <span className="inline-flex items-center">
+              <a
+                href={offer.secondaryUrl}
+                target="_blank"
+                rel="nofollow noopener noreferrer sponsored"
+                className="inline-flex items-center justify-center rounded-xl border-2 border-emerald-600 bg-white px-5 py-2.5 text-sm font-extrabold text-emerald-800 transition-colors hover:bg-emerald-50"
+              >
+                {offer.secondaryCtaLabel} →
+              </a>
+              {offer.secondaryPixelSrc && (
+                <img
+                  src={offer.secondaryPixelSrc}
+                  width={1}
+                  height={1}
+                  alt=""
+                  aria-hidden="true"
+                />
+              )}
+            </span>
           )}
         </div>
       )}

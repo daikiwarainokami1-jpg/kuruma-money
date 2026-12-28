@@ -414,7 +414,7 @@ export function ReplaceVsKeepSimulator() {
             </div>
           </div>
 
-          <OfferCard offerKey="carInsurance" />
+          <OfferCard offerKey="carInsuranceSquare" />
 
           <ProAdviceBox
             roleLabel="中古車・買取の現場視点"

@@ -28,6 +28,7 @@ export interface AffiliateOffer {
   url: string;
   secondaryCtaLabel?: string;
   secondaryUrl?: string;
+  secondaryPixelSrc?: string;
   banner?: AffiliateBanner;
   prNote: string;
 }
@@ -35,7 +36,12 @@ export interface AffiliateOffer {
 export const ADSENSE_PUBLISHER_ID = "ca-pub-5467841136914389";
 
 export const AFFILIATE_OFFERS: Record<
-  "carAppraisal" | "tireOnline" | "tireGuide" | "mycarLoan" | "carInsurance",
+  | "carAppraisal"
+  | "tireOnline"
+  | "tireGuide"
+  | "mycarLoan"
+  | "carInsurance"
+  | "carInsuranceSquare",
   AffiliateOffer
 > = {
   carAppraisal: {
@@ -95,6 +101,9 @@ export const AFFILIATE_OFFERS: Record<
       "車両入替やハイブリッド・EVへの乗り換え時は保険料が大きく変わりやすいタイミングです。同条件で複数社を比べると年間1〜3万円下がるケースがあります。",
     ctaLabel: "自動車保険を無料で一括見積もり",
     url: "https://px.a8.net/svt/ejp?a8mat=4BIRAI+1I6GTU+3RU+BZGEP",
+    secondaryCtaLabel: "【法人向け】自動車保険を比較する",
+    secondaryUrl: "https://px.a8.net/svt/ejp?a8mat=4BIRAI+1MCI2A+3RU+744GQA",
+    secondaryPixelSrc: "https://www13.a8.net/0.gif?a8mat=4BIRAI+1MCI2A+3RU+744GQA",
     banner: {
       href: "https://px.a8.net/svt/ejp?a8mat=4BIRAI+1I6GTU+3RU+BZGEP",
       imgSrc:
@@ -104,6 +113,29 @@ export const AFFILIATE_OFFERS: Record<
       pixelSrc: "https://www17.a8.net/0.gif?a8mat=4BIRAI+1I6GTU+3RU+BZGEP",
       alt: "PR：自動車保険一括見積もりサービス公式サイト",
     },
-    prNote: "PR｜車両入替・更新前に複数社の保険料を無料比較できます",
+    prNote: "PR｜個人・法人どちらも、車両入替・更新前に複数社の保険料を無料比較できます",
+  },
+  carInsuranceSquare: {
+    id: "car-insurance-square",
+    enabled: true,
+    badge: "PR・自動車保険の見直し",
+    title: "買い替え・ローン契約と同時に「自動車保険」も見直して固定費を圧縮",
+    description:
+      "車を変えるタイミングは車両保険の条件を見直す絶好のチャンス。同じ補償内容でも保険会社を変えるだけで毎年の固定費を大きく下げられることがあります。",
+    ctaLabel: "自動車保険の見積もりをチェック",
+    url: "https://px.a8.net/svt/ejp?a8mat=4BIRAI+H9LBM+5TH4+C1LKH",
+    secondaryCtaLabel: "【法人向け】自動車保険を比較する",
+    secondaryUrl: "https://px.a8.net/svt/ejp?a8mat=4BIRAI+1MCI2A+3RU+744GQA",
+    secondaryPixelSrc: "https://www13.a8.net/0.gif?a8mat=4BIRAI+1MCI2A+3RU+744GQA",
+    banner: {
+      href: "https://px.a8.net/svt/ejp?a8mat=4BIRAI+H9LBM+5TH4+C1LKH",
+      imgSrc:
+        "https://www28.a8.net/svt/bgt?aid=261215658029&wid=001&eno=01&mid=s00000027148002023000&mc=1",
+      width: 300,
+      height: 250,
+      pixelSrc: "https://www19.a8.net/0.gif?a8mat=4BIRAI+H9LBM+5TH4+C1LKH",
+      alt: "PR：自動車保険の見直し・比較サービス公式サイト",
+    },
+    prNote: "PR｜個人・法人どちらも、買い替え・更新前に保険料を無料チェックできます",
   },
 };
